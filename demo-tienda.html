@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo: tienda de ejemplo | LinkTalogo</title>
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+    :root{--tinta:#1b1446;--rosa:#ff2d87;--texto:#1d1b2e;--suave:#6b6880;--fondo:#faf7fb;--borde:#ece7f1;--wa:#25D366}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--texto);background:var(--fondo);line-height:1.5}
+    button{font:inherit;cursor:pointer}
+    .aviso{background:#fff3c4;color:#5c4400;text-align:center;font-size:.85rem;padding:8px 12px}
+    .aviso a{color:inherit;font-weight:700}
+    header.top{background:var(--tinta);color:#fff;padding:22px 20px;text-align:center}
+    header.top h1{font-size:1.5rem;letter-spacing:.02em}
+    header.top p{font-size:.9rem;opacity:.85}
+    .barra{display:flex;gap:10px;align-items:center;justify-content:space-between;max-width:1080px;margin:16px auto 0;padding:0 16px;flex-wrap:wrap}
+    .buscar{flex:1;min-width:200px;border:1px solid var(--borde);border-radius:999px;padding:10px 16px;font:inherit;background:#fff}
+    .carrito-btn{background:var(--rosa);color:#fff;border:none;border-radius:999px;padding:10px 18px;font-weight:700}
+    .cats{display:flex;gap:8px;overflow-x:auto;max-width:1080px;margin:14px auto 0;padding:0 16px 4px}
+    .cats button{border:1px solid var(--borde);background:#fff;border-radius:999px;padding:7px 14px;white-space:nowrap;font-size:.9rem}
+    .cats button.on{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;max-width:1080px;margin:16px auto;padding:0 16px}
+    .prod{background:#fff;border:1px solid var(--borde);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+    .prod:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(27,20,70,.08)}
+    .prod.agotado{opacity:.55}
+    .foto{height:150px;display:flex;align-items:center;justify-content:center;font-size:3.4rem}
+    .info{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+    .info b{font-size:.95rem}
+    .precio{font-weight:800;color:var(--tinta)}
+    .sello{font-size:.75rem;color:#b00020;font-weight:700}
+    .agregar{margin-top:auto;background:var(--tinta);color:#fff;border:none;border-radius:10px;padding:9px;font-weight:600}
+    .agregar:disabled{background:#cfcbd9;cursor:not-allowed}
+    .vacio{grid-column:1/-1;text-align:center;color:var(--suave);padding:40px 0}
+    .panel{position:fixed;inset:auto 0 0 0;max-height:70vh;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.18);transform:translateY(110%);transition:transform .3s;z-index:10;display:flex;flex-direction:column}
+    .panel.abierto{transform:none}
+    .panel-cab{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--borde)}
+    .panel-cab button{background:none;border:none;font-size:1.4rem}
+    .lineas{overflow:auto;padding:10px 18px;flex:1}
+    .linea{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--borde)}
+    .linea small{color:var(--suave)}
+    .qty{display:flex;align-items:center;gap:6px}
+    .qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--borde);background:#fff}
+    .pie-carrito{padding:14px 18px 18px;border-top:1px solid var(--borde)}
+    .total{display:flex;justify-content:space-between;font-weight:800;font-size:1.1rem;margin-bottom:10px}
+    .pedir{width:100%;background:var(--wa);color:#fff;border:none;border-radius:12px;padding:13px;font-weight:700;font-size:1rem}
+    .pedir:disabled{background:#cfcbd9}
+    .modal{position:fixed;inset:0;background:rgba(15,10,35,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
+    .modal.abierto{display:flex}
+    .caja{background:#fff;border-radius:18px;max-width:420px;width:100%;padding:22px}
+    .caja h2{font-size:1.15rem;margin-bottom:6px}
+    .caja p{color:var(--suave);font-size:.92rem;margin-bottom:12px}
+    .burbuja{background:#dcf8c6;border-radius:12px 12px 12px 2px;padding:12px;white-space:pre-line;font-size:.92rem}
+    .caja .cerrar{margin-top:14px;width:100%;background:var(--tinta);color:#fff;border:none;border-radius:10px;padding:11px;font-weight:700}
+    footer{text-align:center;color:var(--suave);font-size:.85rem;padding:30px 16px}
+    footer a{color:var(--tinta);font-weight:700}
+    @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="aviso">Tienda de <b>demostración</b>. Los productos y precios son de ejemplo. Al recargar, todo vuelve a como estaba. <a href="/">Volver a LinkTalogo</a></div>
+
+  <header class="top">
+    <h1>Boutique Luna</h1>
+    <p>Ropa, accesorios, perfumes y calzado · Ocaña</p>
+  </header>
+
+  <div class="barra">
+    <input class="buscar" id="buscar" type="search" placeholder="Buscar producto…" aria-label="Buscar producto">
+    <button class="carrito-btn" id="abrirCarrito" aria-haspopup="dialog">🛒 <span id="cuenta">0</span></button>
+  </div>
+
+  <nav class="cats" id="cats" aria-label="Categorías"></nav>
+  <main class="grid" id="grid"></main>
+
+  <aside class="panel" id="panel" aria-label="Tu pedido">
+    <div class="panel-cab"><b>Tu pedido</b><button id="cerrarCarrito" aria-label="Cerrar">×</button></div>
+    <div class="lineas" id="lineas"></div>
+    <div class="pie-carrito">
+      <div class="total"><span>Total</span><span id="total">$0</span></div>
+      <button class="pedir" id="pedir" disabled>Pedir por WhatsApp</button>
+    </div>
+  </aside>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalT">
+    <div class="caja">
+      <h2 id="modalT">Así llegaría tu pedido a WhatsApp</h2>
+      <p>Esto es lo que recibe la tienda cuando el cliente confirma.</p>
+      <div class="burbuja" id="mensaje"></div>
+      <button class="cerrar" id="cerrarModal">Entendido</button>
+    </div>
+  </div>
+
+  <footer>¿Quieres una tienda así para tu negocio? <a href="/#precio">Pruébala 15 días gratis</a></footer>
+
+<script>
+const categorias = ["Todo", "Ropa", "Accesorios", "Perfumes", "Calzado"];
+const productos = [
+  { id: 1, n: "Body negro", c: "Ropa", p: 35000, e: "🖤", f: "#ECEBEF", stock: true },
+  { id: 2, n: "Blusa rosa", c: "Ropa", p: 28000, e: "🌸", f: "#FCE4EC", stock: true },
+  { id: 3, n: "Jean wide", c: "Ropa", p: 65000, e: "👖", f: "#DDEBF7", stock: true },
+  { id: 4, n: "Chaleco de punto", c: "Ropa", p: 42000, e: "🧶", f: "#FFF4D6", stock: false },
+  { id: 5, n: "Blusa de lunares", c: "Ropa", p: 38000, e: "🎀", f: "#FDE7EF", stock: true },
+  { id: 6, n: "Short denim", c: "Ropa", p: 40000, e: "🩳", f: "#E3EEF9", stock: true },
+  { id: 7, n: "Vestido verde", c: "Ropa", p: 55000, e: "💚", f: "#E2F5EA", stock: true },
+  { id: 8, n: "Bolso blanco", c: "Accesorios", p: 58000, e: "👜", f: "#F5F5F5", stock: true },
+  { id: 9, n: "Gorra negra", c: "Accesorios", p: 30000, e: "🧢", f: "#EEEEEE", stock: true },
+  { id: 10, n: "Perfume floral", c: "Perfumes", p: 120000, e: "🌺", f: "#FBE9F3", stock: true },
+  { id: 11, n: "Perfume amaderado", c: "Perfumes", p: 135000, e: "🪵", f: "#F3EBDD", stock: true },
+  { id: 12, n: "Tenis blancos", c: "Calzado", p: 95000, e: "👟", f: "#F2F2F7", stock: true }
+];
+const carrito = {};
+const $ = (id) => document.getElementById(id);
+const dinero = (n) => "$" + n.toLocaleString("es-CO");
+let catActiva = "Todo", busqueda = "";
+
+function pintarCats() {
+  $("cats").innerHTML = categorias.map((c) => `<button class="${c === catActiva ? "on" : ""}" data-c="${c}">${c}</button>`).join("");
+}
+
+function pintarGrid() {
+  const txt = busqueda.trim().toLowerCase();
+  const lista = productos.filter((p) =>
+    (catActiva === "Todo" || p.c === catActiva) && (!txt || p.n.toLowerCase().includes(txt))
+  );
+  $("grid").innerHTML = lista.length ? lista.map((p) => `
+    <article class="prod ${p.stock ? "" : "agotado"}">
+      <div class="foto" style="background:${p.f}">${p.e}</div>
+      <div class="info">
+        <b>${p.n}</b>
+        <span class="precio">${dinero(p.p)}</span>
+        ${p.stock ? "" : '<span class="sello">Agotado</span>'}
+        <button class="agregar" data-id="${p.id}" ${p.stock ? "" : "disabled"}>${p.stock ? "Agregar" : "No disponible"}</button>
+      </div>
+    </article>`).join("") : '<p class="vacio">No encontramos productos con esa búsqueda.</p>';
+}
+
+function pintarCarrito() {
+  const items = productos.filter((p) => carrito[p.id]);
+  const cant = items.reduce((s, p) => s + carrito[p.id], 0);
+  const total = items.reduce((s, p) => s + carrito[p.id] * p.p, 0);
+  $("cuenta").textContent = cant;
+  $("total").textContent = dinero(total);
+  $("pedir").disabled = !cant;
+  $("lineas").innerHTML = cant ? items.map((p) => `
+    <div class="linea">
+      <div><b>${p.n}</b><br><small>${dinero(p.p)}</small></div>
+      <div class="qty"><button data-menos="${p.id}" aria-label="Quitar uno">−</button><span>${carrito[p.id]}</span><button data-mas="${p.id}" aria-label="Agregar uno">+</button></div>
+    </div>`).join("") : '<p class="vacio">Tu pedido está vacío.</p>';
+}
+
+function mensajeWA() {
+  const items = productos.filter((p) => carrito[p.id]);
+  const total = items.reduce((s, p) => s + carrito[p.id] * p.p, 0);
+  return "Hola, quiero este pedido:\n" + items.map((p) => `- ${carrito[p.id]} x ${p.n} (${dinero(p.p)})`).join("\n") + "\nTotal: " + dinero(total) + "\n\nEntrega: domicilio o recoger en tienda";
+}
+
+$("cats").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-c]");
+  if (!b) return;
+  catActiva = b.dataset.c; pintarCats(); pintarGrid();
+});
+$("buscar").addEventListener("input", (e) => { busqueda = e.target.value; pintarGrid(); });
+$("grid").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-id]");
+  if (!b || b.disabled) return;
+  const id = +b.dataset.id;
+  carrito[id] = (carrito[id] || 0) + 1;
+  pintarCarrito();
+});
+$("lineas").addEventListener("click", (e) => {
+  const m = e.target.closest("[data-mas]"), n = e.target.closest("[data-menos]");
+  if (m) carrito[+m.dataset.mas]++;
+  if (n) { carrito[+n.dataset.menos]--; if (!carrito[+n.dataset.menos]) delete carrito[+n.dataset.menos]; }
+  pintarCarrito();
+});
+$("abrirCarrito").addEventListener("click", () => $("panel").classList.add("abierto"));
+$("cerrarCarrito").addEventListener("click", () => $("panel").classList.remove("abierto"));
+$("pedir").addEventListener("click", () => {
+  $("mensaje").textContent = mensajeWA();
+  $("modal").classList.add("abierto");
+});
+$("cerrarModal").addEventListener("click", () => $("modal").classList.remove("abierto"));
+$("modal").addEventListener("click", (e) => { if (e.target.id === "modal") $("modal").classList.remove("abierto"); });
+
+pintarCats(); pintarGrid(); pintarCarrito();
+</script>
+</body>
+</html>

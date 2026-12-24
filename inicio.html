@@ -170,56 +170,28 @@
       </div>
     </section>
 
-    <!-- ============ DEMO INTERACTIVA ============ -->
-    <section class="seccion seccion-demo" id="demo" aria-labelledby="demo-t">
+    <!-- ============ PRUÉBALO ============ -->
+    <section class="seccion seccion-probar" aria-labelledby="probar-t">
       <div class="envoltura">
         <div class="cabeza">
-          <h2 id="demo-t">Pruébala tú mismo</h2>
-          <p>Toca “Agregar” en los productos y mira cómo le llega el pedido a la tienda.</p>
+          <h2 id="probar-t">Pruébala antes de pagar nada</h2>
+          <p>Entra a una tienda de ejemplo y mira lo que ve tu cliente, o al panel y mira todo lo que puedes hacer tú.</p>
         </div>
-        <div class="demo">
-          <div class="demo-tel">
-            <div class="demo-pantalla">
-              <div class="demo-cab"><span>Catálogo de ejemplo</span><span id="demoCont">🛒 0</span></div>
-              <div class="demo-grid" id="demoProductos"></div>
-              <div class="demo-carrito">
-                <div id="demoResumen">Toca “Agregar” para armar un pedido.</div>
-                <a class="demo-wa" id="demoEnviar" href="https://api.whatsapp.com/send?phone=573247348475" target="_blank" rel="noopener" aria-disabled="true">Pedir por WhatsApp</a>
-              </div>
-            </div>
-          </div>
-          <div class="demo-texto">
-            <p>Así lo ve tu cliente. Cuando pide, el pedido te llega a WhatsApp ya escrito, con el total y los datos de entrega.</p>
-            <p class="demo-nota">Los productos y precios de esta demo son de ejemplo.</p>
-          </div>
+        <div class="probar-tarjetas">
+          <a class="probar-card" href="/demo-tienda" target="_blank" rel="noopener">
+            <span class="probar-ico" aria-hidden="true">🛍️</span>
+            <h3>Ver como cliente</h3>
+            <p>Una tienda ficticia con productos, búsqueda, carrito y pedido por WhatsApp.</p>
+            <span class="probar-ir">Abrir tienda de ejemplo →</span>
+          </a>
+          <a class="probar-card" href="/demo-admin" target="_blank" rel="noopener">
+            <span class="probar-ico" aria-hidden="true">⚙️</span>
+            <h3>Ver como administrador</h3>
+            <p>El panel con resumen, productos, pedidos y ajustes. Cambia lo que quieras.</p>
+            <span class="probar-ir">Abrir panel de ejemplo →</span>
+          </a>
         </div>
-      </div>
-    </section>
-
-    <!-- ============ DEMO DEL PANEL ============ -->
-    <section class="seccion seccion-demo" id="panel" aria-labelledby="panel-t">
-      <div class="envoltura">
-        <div class="cabeza">
-          <h2 id="panel-t">Así lo manejas desde tu celular</h2>
-          <p>Prende o apaga productos y sube uno nuevo. Pruébalo aquí.</p>
-        </div>
-        <div class="demo">
-          <div class="demo-tel">
-            <div class="demo-pantalla">
-              <div class="demo-cab"><span>Panel de mi tienda</span><span id="admGuardado" aria-live="polite"></span></div>
-              <div class="adm-resumen">
-                <div><b id="admTotal">4</b><span>productos</span></div>
-                <div><b id="admDisp">4</b><span>disponibles</span></div>
-              </div>
-              <ul class="adm-lista" id="admLista"></ul>
-              <div class="adm-pie"><button type="button" class="adm-subir" id="admSubir">+ Subir producto</button></div>
-            </div>
-          </div>
-          <div class="demo-texto">
-            <p>Subes un producto en un minuto: foto, nombre, precio y tallas. Si se agota, lo apagas y deja de aparecer en la tienda.</p>
-            <p class="demo-nota">Esta es una demostración con productos de ejemplo.</p>
-          </div>
-        </div>
+        <p class="probar-nota">Todo se reinicia al recargar la página: puedes experimentar sin miedo.</p>
       </div>
     </section>
 
