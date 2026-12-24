@@ -142,3 +142,63 @@
   });
   actualizar();
 })();
+
+/* Demo del panel: prender o apagar productos y subir uno nuevo */
+(() => {
+  const lista = document.getElementById("admLista");
+  if (!lista) return;
+  const total = document.getElementById("admTotal");
+  const disp = document.getElementById("admDisp");
+  const aviso = document.getElementById("admGuardado");
+  const subir = document.getElementById("admSubir");
+  const dinero = (n) => "$" + n.toLocaleString("es-CO");
+  let siguiente = 1;
+  const productos = [
+    { n: "Body negro", p: 35000, e: "🖤", c: "#E8E8E8", on: true },
+    { n: "Blusa rosa", p: 28000, e: "🌸", c: "#FCE4EC", on: true },
+    { n: "Jean wide", p: 65000, e: "👖", c: "#DDEBF7", on: true },
+    { n: "Chaleco", p: 42000, e: "🧶", c: "#FFF4D6", on: true }
+  ];
+
+  function contar() {
+    total.textContent = lista.children.length;
+    disp.textContent = productos.filter((p) => p.on).length;
+  }
+
+  function flash(texto) {
+    aviso.textContent = texto;
+    clearTimeout(flash.t);
+    flash.t = setTimeout(() => (aviso.textContent = ""), 1600);
+  }
+
+  function pintar(p, nuevo) {
+    const li = document.createElement("li");
+    li.className = "adm-item" + (nuevo ? " nuevo" : "") + (p.on ? "" : " apagado");
+    li.innerHTML =
+      '<div class="adm-foto" style="background:' + p.c + '">' + p.e + '</div>' +
+      '<div class="adm-info"><b>' + p.n + '</b><small>' + dinero(p.p) + '</small></div>' +
+      '<button type="button" class="adm-switch" aria-pressed="' + p.on + '">' + (p.on ? "Disponible" : "Agotado") + '</button>';
+    li.querySelector("button").addEventListener("click", (ev) => {
+      p.on = !p.on;
+      li.classList.toggle("apagado", !p.on);
+      const b = ev.currentTarget;
+      b.textContent = p.on ? "Disponible" : "Agotado";
+      b.setAttribute("aria-pressed", String(p.on));
+      contar();
+      flash("Guardado ✓");
+    });
+    lista.appendChild(li);
+  }
+
+  productos.forEach((p) => pintar(p, false));
+  contar();
+
+  subir.addEventListener("click", () => {
+    const p = { n: "Producto nuevo " + siguiente++, p: 45000, e: "🛍️", c: "#EDE9FE", on: true };
+    productos.push(p);
+    pintar(p, true);
+    contar();
+    lista.scrollTop = lista.scrollHeight;
+    flash("Producto subido ✓");
+  });
+})();
