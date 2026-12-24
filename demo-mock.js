@@ -62,7 +62,10 @@
     ["Blusa rosa básica", 1, 28000, 24000, "🌸", "#FCE4EC", ["S", "M", "L"]],
     ["Jean wide de tiro alto", 1, 65000, null, "👖", "#DDEBF7", ["8", "10", "12", "14"]],
     ["Vestido verde", 1, 55000, 46000, "💚", "#E2F5EA", ["S", "M"]],
-    ["Tenis blancos", 4, 95000, null, "👟", "#F2F2F7", ["38", "39", "40", "41"]]
+    ["Chaqueta acolchada negra con capucha", 1, 135000, null, "🧥", "#ECEBEF", ["S", "M", "L"], "chaqueta-negra.jpg"],
+    ["Tenis blancos con suela gris", 4, 95000, null, "👟", "#F2F2F7", ["36", "37", "38", "39"], "tenis-blancos.jpg"],
+    ["Gorra beige bordada", 2, 45000, null, "🧢", "#F3EBDD", ["Única"], "gorra-beige.jpg"],
+    ["Gorra negra con calavera", 2, 52000, null, "🧢", "#EEEEEE", ["Única"], "gorra-negra.jpg"]
   ];
   const PRENDAS = LISTA.map(([nombre, cat, precio, oferta, emoji, color, tallas, photo], i) => {
     const id = i + 1;
