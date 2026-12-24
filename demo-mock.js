@@ -16,7 +16,7 @@
   const CFG = {
     tienda_id: TIENDA,
     nombre_tienda: "TiendaXY",
-    paleta: "duo_noche",
+    paleta: (/^[a-z_]{3,30}$/.test(new URLSearchParams(location.search).get("paleta") || "") ? new URLSearchParams(location.search).get("paleta") : "duo_noche"),
     fuente: "moderno",
     logo_url: "https://linktalogo.com/img/demo/logo-tiendaxy.png",
     banner_url: "https://linktalogo.com/img/demo/banner-tiendaxy.jpg",

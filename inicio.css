@@ -105,6 +105,8 @@ p{margin:0}
 }
 .telefono img{width:100%; border-radius:6px 6px calc(var(--radio-telefono) - 9px) calc(var(--radio-telefono) - 9px); aspect-ratio:640/1385; object-fit:cover; object-position:top; background:#222}
 .telefono-grande img{aspect-ratio:640/1240}
+.telefono iframe{display:block; width:100%; aspect-ratio:640/1385; border:0; border-radius:6px 6px calc(var(--radio-telefono) - 9px) calc(var(--radio-telefono) - 9px); background:#222}
+.telefono-grande iframe{aspect-ratio:640/1240}
 
 /* Pedido de WhatsApp que llega: el único movimiento automático de la página */
 .burbuja{

@@ -134,7 +134,7 @@
         <!-- El momento central: la tienda en el celular y el pedido llegando por WhatsApp -->
         <div class="escena" aria-label="Ejemplo: una tienda en el celular y el pedido que llega por WhatsApp">
           <div class="telefono telefono-grande">
-            <img src="img/exhibe/tienda-rosa.webp" width="640" height="1385" alt="Catálogo de una tienda de ropa hecho con LinkTalogo, visto en el celular" fetchpriority="high">
+            <iframe src="/demo-tienda" title="Catálogo de una tienda de ropa hecho con LinkTalogo, visto en el celular" loading="lazy" referrerpolicy="no-referrer" scrolling="no"></iframe>
           </div>
           <div class="burbuja" role="img" aria-label="Mensaje de WhatsApp con el pedido de Laura Gómez: vestido rojo talla S y camiseta oversize talla M, total 207.000 pesos más domicilio">
             <div class="burbuja-cab">
@@ -204,17 +204,17 @@
         </div>
         <ol class="flujo">
           <li class="flujo-paso">
-            <div class="telefono"><img src="img/exhibe/ficha.webp" width="640" height="1385" loading="lazy" alt="Ficha de un producto con fotos, precio y tallas"></div>
+            <div class="telefono"><iframe src="/demo-tienda" title="Ficha de un producto con fotos, precio y tallas" loading="lazy" referrerpolicy="no-referrer" scrolling="no"></iframe></div>
             <h3>Mira el producto</h3>
             <p>Fotos grandes, precio, descripción y tallas o colores disponibles.</p>
           </li>
           <li class="flujo-paso">
-            <div class="telefono"><img src="img/exhibe/carrito.webp" width="640" height="1385" loading="lazy" alt="Carrito con los productos elegidos y los datos del cliente"></div>
+            <div class="telefono"><iframe src="/demo-tienda" title="Carrito con los productos elegidos y los datos del cliente" loading="lazy" referrerpolicy="no-referrer" scrolling="no"></iframe></div>
             <h3>Arma su pedido</h3>
             <p>Escoge varios productos, pone su nombre y si es para recoger o a domicilio.</p>
           </li>
           <li class="flujo-paso">
-            <div class="telefono"><img src="img/exhibe/pedido.webp" width="640" height="1385" loading="lazy" alt="Resumen del pedido que recibe la tienda"></div>
+            <div class="telefono"><iframe src="/demo-tienda" title="Resumen del pedido que recibe la tienda" loading="lazy" referrerpolicy="no-referrer" scrolling="no"></iframe></div>
             <h3>Te llega a WhatsApp</h3>
             <p>Recibes el pedido completo y ordenado, con el total. Solo confirmas y despachas.</p>
           </li>
@@ -237,16 +237,16 @@
             <p>Tu logo, tu foto de portada y tus textos. Escoges entre más de 25 combinaciones de colores y 15 estilos de letra, o creas tu propia paleta con los colores de tu almacén.</p>
             <p class="probar" id="probarT">Toca un color y mira cómo cambia la tienda:</p>
             <div class="paletas" role="radiogroup" aria-labelledby="probarT">
-              <button type="button" class="paleta on" role="radio" aria-checked="true" data-img="tienda-rosa" style="--a:#ff1493; --f:#070707">Rosa neón</button>
-              <button type="button" class="paleta" role="radio" aria-checked="false" data-img="tienda-noche_dorada" style="--a:#d4af37; --f:#0b0a08">Noche dorada</button>
-              <button type="button" class="paleta" role="radio" aria-checked="false" data-img="tienda-grafito_lima" style="--a:#a3e635; --f:#0c0d0f">Grafito y lima</button>
-              <button type="button" class="paleta" role="radio" aria-checked="false" data-img="tienda-cielo_limpio" style="--a:#2563eb; --f:#f4f7fc">Cielo</button>
-              <button type="button" class="paleta" role="radio" aria-checked="false" data-img="tienda-durazno_fresco" style="--a:#e8590c; --f:#fff6f0">Durazno</button>
-              <button type="button" class="paleta" role="radio" aria-checked="false" data-img="tienda-perla_oro" style="--a:#1c1917; --f:#faf8f3">Perla</button>
+              <button type="button" class="paleta on" role="radio" aria-checked="true" data-paleta="fucsia_neon" style="--a:#ff1493; --f:#070707">Rosa neón</button>
+              <button type="button" class="paleta" role="radio" aria-checked="false" data-paleta="noche_dorada" style="--a:#d4af37; --f:#0b0a08">Noche dorada</button>
+              <button type="button" class="paleta" role="radio" aria-checked="false" data-paleta="grafito_lima" style="--a:#a3e635; --f:#0c0d0f">Grafito y lima</button>
+              <button type="button" class="paleta" role="radio" aria-checked="false" data-paleta="cielo_limpio" style="--a:#2563eb; --f:#f4f7fc">Cielo</button>
+              <button type="button" class="paleta" role="radio" aria-checked="false" data-paleta="durazno_fresco" style="--a:#e8590c; --f:#fff6f0">Durazno</button>
+              <button type="button" class="paleta" role="radio" aria-checked="false" data-paleta="perla_oro" style="--a:#1c1917; --f:#faf8f3">Perla</button>
             </div>
           </div>
           <div class="fila-media">
-            <div class="telefono"><img id="imgMarca" src="img/exhibe/tienda-rosa.webp" width="640" height="1385" loading="lazy" alt="La tienda de ejemplo con la paleta de colores elegida"></div>
+            <div class="telefono"><iframe id="imgMarca" src="/demo-tienda?paleta=fucsia_neon" title="La tienda de ejemplo con la paleta de colores elegida" loading="lazy" referrerpolicy="no-referrer" scrolling="no"></iframe></div>
           </div>
         </article>
 
@@ -260,7 +260,7 @@
             </ul>
           </div>
           <div class="fila-media">
-            <div class="telefono"><img src="img/exhibe/compartir.webp" width="640" height="1385" loading="lazy" alt="Opciones para compartir un producto por WhatsApp, Facebook e historias"></div>
+            <div class="telefono"><iframe src="/demo-tienda" title="Opciones para compartir un producto por WhatsApp, Facebook e historias" loading="lazy" referrerpolicy="no-referrer" scrolling="no"></iframe></div>
           </div>
         </article>
 
@@ -274,7 +274,7 @@
             </ul>
           </div>
           <div class="fila-media">
-            <div class="telefono"><img src="img/exhibe/panel.webp" width="640" height="1385" loading="lazy" alt="Panel de la tienda con la lista de productos"></div>
+            <div class="telefono"><iframe src="/demo-admin/admin.html" title="Panel de la tienda con la lista de productos" loading="lazy" referrerpolicy="no-referrer" scrolling="no"></iframe></div>
           </div>
         </article>
 

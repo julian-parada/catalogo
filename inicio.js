@@ -16,43 +16,24 @@
     a.href = enlace(MENSAJES[a.dataset.wa] || MENSAJES.barra);
   });
 
-  // Colores de la tienda de ejemplo: cambia la captura
-  const img = document.getElementById("imgMarca");
+  // Colores de la tienda de ejemplo: recarga la demo en vivo con la paleta elegida
+  const marca = document.getElementById("imgMarca");
   const botones = document.querySelectorAll(".paleta");
-  // Se descargan cuando la sección se acerca, para que el cambio sea inmediato
-  let precargadas = false;
-  const precargar = () => {
-    if(precargadas) return; precargadas = true;
-    botones.forEach(b => { const i = new Image(); i.src = `img/exhibe/${b.dataset.img}.webp`; });
-  };
-  if(img && "IntersectionObserver" in window){
-    const io = new IntersectionObserver(e => { if(e.some(x => x.isIntersecting)){ precargar(); io.disconnect(); } }, { rootMargin: "400px" });
-    io.observe(img);
-  }
   function elegir(boton){
-    if(!img || boton.classList.contains("on")) return;
+    if(!marca || boton.classList.contains("on")) return;
     botones.forEach(b => { const on = b === boton; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); b.tabIndex = on ? 0 : -1; });
-    const src = `img/exhibe/${boton.dataset.img}.webp`;
-    const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if(quieto){ img.src = src; return; }
-    img.classList.add("cambiando");
-    setTimeout(() => {
-      const listo = () => img.classList.remove("cambiando");
-      img.onload = listo; img.onerror = listo;
-      img.src = src;
-      if(img.complete) listo();
-    }, 160);
+    marca.src = `/demo-tienda?paleta=${encodeURIComponent(boton.dataset.paleta)}`;
   }
   botones.forEach((b, i) => {
     b.tabIndex = b.classList.contains("on") ? 0 : -1;
-    b.addEventListener("click", () => { precargar(); elegir(b); });
+    b.addEventListener("click", () => elegir(b));
     // Grupo de opciones: flechas para moverse, como cualquier selector
     b.addEventListener("keydown", e => {
       const paso = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
       if(!paso) return;
       e.preventDefault();
       const sig = botones[(i + paso + botones.length) % botones.length];
-      sig.focus(); precargar(); elegir(sig);
+      sig.focus(); elegir(sig);
     });
   });
 
