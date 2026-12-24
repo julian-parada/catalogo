@@ -356,3 +356,26 @@ p{margin:0}
 .cifra b{display:block; font-size:2rem; font-weight:800; line-height:1.1; color:var(--tinta)}
 .cifra span{font-size:.92rem; color:var(--tinta-2)}
 @media (prefers-reduced-motion: reduce){ .cifra b{transition:none} }
+
+/* Demo interactiva */
+.demo{display:grid; grid-template-columns:minmax(0,300px) minmax(0,1fr); gap:36px; align-items:center; justify-content:center}
+.demo-tel{background:#111; border-radius:36px; padding:12px; box-shadow:0 24px 50px rgba(15,27,22,.2); margin:0 auto; width:100%; max-width:300px}
+.demo-pantalla{background:#fff; border-radius:26px; overflow:hidden}
+.demo-cab{background:#1b1446; color:#fff; padding:14px; font-weight:700; display:flex; justify-content:space-between}
+.demo-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:12px}
+.demo-prod{border:1px solid #e5e5ea; border-radius:12px; padding:8px; text-align:center; opacity:0; transform:translateY(10px); transition:opacity .4s, transform .4s, border-color .2s}
+.demo-prod.on{opacity:1; transform:none}
+.demo-prod:hover{border-color:#25D366}
+.demo-foto{height:88px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:2rem; margin-bottom:6px}
+.demo-prod b{display:block; font-size:.85rem}
+.demo-prod small{display:block; color:#666}
+.demo-add{margin-top:6px; width:100%; border:none; background:#1b1446; color:#fff; border-radius:8px; padding:6px; font-weight:600; cursor:pointer}
+.demo-add:active{transform:scale(.96)}
+.demo-add:focus-visible{outline:3px solid #25D366; outline-offset:2px}
+.demo-carrito{margin:0 12px 12px; border-top:1px dashed #e5e5ea; padding-top:10px; font-size:.85rem}
+.demo-wa{display:block; text-align:center; margin-top:8px; background:#25D366; color:#fff; font-weight:700; padding:9px; border-radius:10px; text-decoration:none}
+.demo-wa[aria-disabled="true"]{opacity:.45; pointer-events:none}
+.demo-texto p{font-size:1.1rem; color:var(--tinta-2); max-width:44ch}
+.demo-nota{font-size:.9rem; margin-top:12px}
+@media (max-width:760px){.demo{grid-template-columns:1fr; text-align:center}.demo-texto p{margin:0 auto}}
+@media (prefers-reduced-motion: reduce){.demo-prod{transition:none; opacity:1; transform:none}}

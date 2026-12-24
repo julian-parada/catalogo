@@ -94,3 +94,51 @@
   }, { threshold: .5 });
   cifras.forEach((c) => io.observe(c));
 })();
+
+/* Demo interactiva: agrega productos y arma el mensaje de WhatsApp */
+(() => {
+  const cont = document.getElementById("demoProductos");
+  if (!cont) return;
+  const productos = [
+    { n: "Body negro", p: 35000, e: "🖤", c: "#E8E8E8" },
+    { n: "Blusa rosa", p: 28000, e: "🌸", c: "#FCE4EC" },
+    { n: "Jean wide", p: 65000, e: "👖", c: "#DDEBF7" },
+    { n: "Chaleco", p: 42000, e: "🧶", c: "#FFF4D6" }
+  ];
+  const carrito = {};
+  const dinero = (n) => "$" + n.toLocaleString("es-CO");
+  const badge = document.getElementById("demoCont");
+  const resumen = document.getElementById("demoResumen");
+  const enviar = document.getElementById("demoEnviar");
+
+  function actualizar() {
+    const items = Object.entries(carrito).filter(([, q]) => q > 0);
+    const cant = items.reduce((s, [, q]) => s + q, 0);
+    const total = items.reduce((s, [n, q]) => s + q * productos.find((p) => p.n === n).p, 0);
+    badge.textContent = "🛒 " + cant;
+    if (!cant) {
+      resumen.textContent = "Toca “Agregar” para armar un pedido.";
+      enviar.setAttribute("aria-disabled", "true");
+      enviar.href = "https://api.whatsapp.com/send?phone=573247348475";
+      return;
+    }
+    resumen.innerHTML = items.map(([n, q]) => q + " × " + n).join("<br>") + "<br><b>Total: " + dinero(total) + "</b>";
+    const texto = "Hola, quiero este pedido:\n" + items.map(([n, q]) => "- " + q + " x " + n).join("\n") + "\nTotal: " + dinero(total);
+    enviar.href = "https://api.whatsapp.com/send?phone=573247348475&text=" + encodeURIComponent(texto);
+    enviar.removeAttribute("aria-disabled");
+  }
+
+  productos.forEach((p, i) => {
+    const d = document.createElement("div");
+    d.className = "demo-prod";
+    d.style.transitionDelay = (i * 90) + "ms";
+    d.innerHTML = '<div class="demo-foto" style="background:' + p.c + '">' + p.e + '</div><b>' + p.n + '</b><small>' + dinero(p.p) + '</small><button type="button" class="demo-add" aria-label="Agregar ' + p.n + '">Agregar</button>';
+    d.querySelector("button").addEventListener("click", () => {
+      carrito[p.n] = (carrito[p.n] || 0) + 1;
+      actualizar();
+    });
+    cont.appendChild(d);
+    requestAnimationFrame(() => setTimeout(() => d.classList.add("on"), 60));
+  });
+  actualizar();
+})();
