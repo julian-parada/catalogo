@@ -1,190 +1,338 @@
 <!DOCTYPE html>
-<html lang="es-CO">
+<html lang="es">
+
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Demo: tienda de ejemplo | LinkTalogo</title>
   <meta name="robots" content="noindex, nofollow">
-  <style>
-    :root{--tinta:#1b1446;--rosa:#ff2d87;--texto:#1d1b2e;--suave:#6b6880;--fondo:#faf7fb;--borde:#ece7f1;--wa:#25D366}
-    *{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--texto);background:var(--fondo);line-height:1.5}
-    button{font:inherit;cursor:pointer}
-    .aviso{background:#fff3c4;color:#5c4400;text-align:center;font-size:.85rem;padding:8px 12px}
-    .aviso a{color:inherit;font-weight:700}
-    header.top{background:var(--tinta);color:#fff;padding:22px 20px;text-align:center}
-    header.top h1{font-size:1.5rem;letter-spacing:.02em}
-    header.top p{font-size:.9rem;opacity:.85}
-    .barra{display:flex;gap:10px;align-items:center;justify-content:space-between;max-width:1080px;margin:16px auto 0;padding:0 16px;flex-wrap:wrap}
-    .buscar{flex:1;min-width:200px;border:1px solid var(--borde);border-radius:999px;padding:10px 16px;font:inherit;background:#fff}
-    .carrito-btn{background:var(--rosa);color:#fff;border:none;border-radius:999px;padding:10px 18px;font-weight:700}
-    .cats{display:flex;gap:8px;overflow-x:auto;max-width:1080px;margin:14px auto 0;padding:0 16px 4px}
-    .cats button{border:1px solid var(--borde);background:#fff;border-radius:999px;padding:7px 14px;white-space:nowrap;font-size:.9rem}
-    .cats button.on{background:var(--tinta);color:#fff;border-color:var(--tinta)}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;max-width:1080px;margin:16px auto;padding:0 16px}
-    .prod{background:#fff;border:1px solid var(--borde);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
-    .prod:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(27,20,70,.08)}
-    .prod.agotado{opacity:.55}
-    .foto{height:150px;display:flex;align-items:center;justify-content:center;font-size:3.4rem}
-    .info{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
-    .info b{font-size:.95rem}
-    .precio{font-weight:800;color:var(--tinta)}
-    .sello{font-size:.75rem;color:#b00020;font-weight:700}
-    .agregar{margin-top:auto;background:var(--tinta);color:#fff;border:none;border-radius:10px;padding:9px;font-weight:600}
-    .agregar:disabled{background:#cfcbd9;cursor:not-allowed}
-    .vacio{grid-column:1/-1;text-align:center;color:var(--suave);padding:40px 0}
-    .panel{position:fixed;inset:auto 0 0 0;max-height:70vh;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.18);transform:translateY(110%);transition:transform .3s;z-index:10;display:flex;flex-direction:column}
-    .panel.abierto{transform:none}
-    .panel-cab{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--borde)}
-    .panel-cab button{background:none;border:none;font-size:1.4rem}
-    .lineas{overflow:auto;padding:10px 18px;flex:1}
-    .linea{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--borde)}
-    .linea small{color:var(--suave)}
-    .qty{display:flex;align-items:center;gap:6px}
-    .qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--borde);background:#fff}
-    .pie-carrito{padding:14px 18px 18px;border-top:1px solid var(--borde)}
-    .total{display:flex;justify-content:space-between;font-weight:800;font-size:1.1rem;margin-bottom:10px}
-    .pedir{width:100%;background:var(--wa);color:#fff;border:none;border-radius:12px;padding:13px;font-weight:700;font-size:1rem}
-    .pedir:disabled{background:#cfcbd9}
-    .modal{position:fixed;inset:0;background:rgba(15,10,35,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
-    .modal.abierto{display:flex}
-    .caja{background:#fff;border-radius:18px;max-width:420px;width:100%;padding:22px}
-    .caja h2{font-size:1.15rem;margin-bottom:6px}
-    .caja p{color:var(--suave);font-size:.92rem;margin-bottom:12px}
-    .burbuja{background:#dcf8c6;border-radius:12px 12px 12px 2px;padding:12px;white-space:pre-line;font-size:.92rem}
-    .caja .cerrar{margin-top:14px;width:100%;background:var(--tinta);color:#fff;border:none;border-radius:10px;padding:11px;font-weight:700}
-    footer{text-align:center;color:var(--suave);font-size:.85rem;padding:30px 16px}
-    footer a{color:var(--tinta);font-weight:700}
-    @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo: tienda de ejemplo | LinkTalogo</title>
+  <meta name="description" content="Mira el catálogo, elige tus productos y haz tu pedido por WhatsApp.">
+  <meta property="og:title" content="Catálogo en línea">
+  <meta property="og:description" content="Mira el catálogo, elige tus productos y haz tu pedido por WhatsApp.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://txnvsigmwshwduhearvz.supabase.co" crossorigin>
+  
+  <link rel="stylesheet" href="style.css">
+  <!-- Ventana de compartir y modo demo: se usan después, no frenan la carga -->
+  <link rel="stylesheet" href="compartir.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="demo.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="compartir.css"><link rel="stylesheet" href="demo.css"></noscript>
+  <!-- Íconos de redes (solo se usan abajo, en el pie): se cargan sin frenar la página -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"></noscript>
+  
+  <!-- 1. ESTA ES LA LIBRERÍA DE SUPABASE (La que faltaba) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0"></script>
+  <script defer src="demo-mock.js"></script>
+  
+  <!-- 2. Tu configuración (donde están tu URL y Key) -->
+  <script>window.TIENDA_SLUG="demo";</script>
+  <script defer src="supabaseConfig.js"></script>
+  
+  <!-- 3. Tus otros scripts -->
+  <script defer src="utils.js"></script> 
+  <script defer src="tema.js"></script>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-  <div class="aviso">Tienda de <b>demostración</b>. Los productos y precios son de ejemplo. Al recargar, todo vuelve a como estaba. <a href="/">Volver a LinkTalogo</a></div>
+  <div style="background:#fff3c4;color:#5c4400;text-align:center;font:600 14px system-ui,sans-serif;padding:8px 12px;position:relative;z-index:50">Tienda de <b>demostración</b>: productos y precios de ejemplo. Al recargar todo vuelve a como estaba. <a href="/" style="color:inherit;font-weight:800">Volver a LinkTalogo</a></div>
+  
+  <div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand-unificado" id="topbarBrand"></a>
 
-  <header class="top">
-    <h1>Boutique Luna</h1>
-    <p>Ropa, accesorios, perfumes y calzado · Ocaña</p>
+
+
+
+<nav class="cat-nav" id="catNav" aria-label="Categorías">
+  <div class="cat-dropdown" id="catDropdown" hidden>
+        <button type="button" class="cat-link cat-trigger" id="catTrigger" aria-haspopup="true" aria-expanded="false">
+          <span id="catTriggerLabel">Categorías</span>
+          <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div  class="cat-menu" id="catMenu" hidden></div>
+      </div>
+  <button type="button" class="cat-link cat-nuevo" id="btnNuevos" data-cat="__nuevos__" hidden>Productos Nuevos</button>
+  <button type="button" class="cat-link cat-promo" id="btnPromos" data-cat="__promos__" hidden>Promociones</button>
+</nav>
+
+<input id="searchInput" type="search" placeholder="Buscar">   <!-- 👈 ahora es hermano del nav -->
+
+<button class="cart-button" id="openCart" aria-label="Ver pedido">
+   <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-cart4" viewBox="0 0 16 16"><path d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5M3.14 5l.5 2H5V5zM6 5v2h2V5zm3 0v2h2V5zm3 0v2h1.36l.5-2zm1.11 3H12v2h.61zM11 8H9v2h2zM8 8H6v2h2zM5 8H3.89l.5 2H5zm0 5a1 1 0 1 0 0 2 1 1 0 0 0 0-2m-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0m9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2m-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0"/></svg>
+  <span class="cart-text"></span>
+  <span id="cartCount">0</span>
+</button>
+
+
+
+
+  </div>
+</div>
+
+  <header class="hero">
+    <h1 class="sr-only" id="tiendaH1">Catálogo en línea</h1>
+    <div class="hero-overlay">
+      <span class="hero-pill"><i aria-hidden="true"></i> Pide fácil por WhatsApp</span>
+      <span data-cfg="portada_frase" class="tag"></span>
+      <p data-cfg="portada_subtitulo"></p>
+      <a href="#catalogo" class="btn btn-primary hero-cta">
+  <span class="cta-text" data-cfg="portada_boton"></span>
+  <span class="cta-arrow" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+  </span>
+</a>
+    </div>
   </header>
 
-  <div class="barra">
-    <input class="buscar" id="buscar" type="search" placeholder="Buscar producto…" aria-label="Buscar producto">
-    <button class="carrito-btn" id="abrirCarrito" aria-haspopup="dialog">🛒 <span id="cuenta">0</span></button>
-  </div>
-
-  <nav class="cats" id="cats" aria-label="Categorías"></nav>
-  <main class="grid" id="grid"></main>
-
-  <aside class="panel" id="panel" aria-label="Tu pedido">
-    <div class="panel-cab"><b>Tu pedido</b><button id="cerrarCarrito" aria-label="Cerrar">×</button></div>
-    <div class="lineas" id="lineas"></div>
-    <div class="pie-carrito">
-      <div class="total"><span>Total</span><span id="total">$0</span></div>
-      <button class="pedir" id="pedir" disabled>Pedir por WhatsApp</button>
-    </div>
-  </aside>
-
-  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalT">
-    <div class="caja">
-      <h2 id="modalT">Así llegaría tu pedido a WhatsApp</h2>
-      <p>Esto es lo que recibe la tienda cuando el cliente confirma.</p>
-      <div class="burbuja" id="mensaje"></div>
-      <button class="cerrar" id="cerrarModal">Entendido</button>
-    </div>
-  </div>
-
-  <footer>¿Quieres una tienda así para tu negocio? <a href="/#precio">Pruébala 15 días gratis</a></footer>
-
-<script>
-const categorias = ["Todo", "Ropa", "Accesorios", "Perfumes", "Calzado"];
-const productos = [
-  { id: 1, n: "Body negro", c: "Ropa", p: 35000, e: "🖤", f: "#ECEBEF", stock: true },
-  { id: 2, n: "Blusa rosa", c: "Ropa", p: 28000, e: "🌸", f: "#FCE4EC", stock: true },
-  { id: 3, n: "Jean wide", c: "Ropa", p: 65000, e: "👖", f: "#DDEBF7", stock: true },
-  { id: 4, n: "Chaleco de punto", c: "Ropa", p: 42000, e: "🧶", f: "#FFF4D6", stock: false },
-  { id: 5, n: "Blusa de lunares", c: "Ropa", p: 38000, e: "🎀", f: "#FDE7EF", stock: true },
-  { id: 6, n: "Short denim", c: "Ropa", p: 40000, e: "🩳", f: "#E3EEF9", stock: true },
-  { id: 7, n: "Vestido verde", c: "Ropa", p: 55000, e: "💚", f: "#E2F5EA", stock: true },
-  { id: 8, n: "Bolso blanco", c: "Accesorios", p: 58000, e: "👜", f: "#F5F5F5", stock: true },
-  { id: 9, n: "Gorra negra", c: "Accesorios", p: 30000, e: "🧢", f: "#EEEEEE", stock: true },
-  { id: 10, n: "Perfume floral", c: "Perfumes", p: 120000, e: "🌺", f: "#FBE9F3", stock: true },
-  { id: 11, n: "Perfume amaderado", c: "Perfumes", p: 135000, e: "🪵", f: "#F3EBDD", stock: true },
-  { id: 12, n: "Tenis blancos", c: "Calzado", p: 95000, e: "👟", f: "#F2F2F7", stock: true }
-];
-const carrito = {};
-const $ = (id) => document.getElementById(id);
-const dinero = (n) => "$" + n.toLocaleString("es-CO");
-let catActiva = "Todo", busqueda = "";
-
-function pintarCats() {
-  $("cats").innerHTML = categorias.map((c) => `<button class="${c === catActiva ? "on" : ""}" data-c="${c}">${c}</button>`).join("");
-}
-
-function pintarGrid() {
-  const txt = busqueda.trim().toLowerCase();
-  const lista = productos.filter((p) =>
-    (catActiva === "Todo" || p.c === catActiva) && (!txt || p.n.toLowerCase().includes(txt))
-  );
-  $("grid").innerHTML = lista.length ? lista.map((p) => `
-    <article class="prod ${p.stock ? "" : "agotado"}">
-      <div class="foto" style="background:${p.f}">${p.e}</div>
-      <div class="info">
-        <b>${p.n}</b>
-        <span class="precio">${dinero(p.p)}</span>
-        ${p.stock ? "" : '<span class="sello">Agotado</span>'}
-        <button class="agregar" data-id="${p.id}" ${p.stock ? "" : "disabled"}>${p.stock ? "Agregar" : "No disponible"}</button>
+  <main>
+    <section class="section" id="catalogo">
+      <div class="section-title">
+        <div>
+          <span class="eyebrow" data-cfg="catalogo_etiqueta"></span>
+          <h2 data-cfg="catalogo_titulo"></h2>
+        </div>
+        <!-- Ordenar (script.js lo muestra cuando hay 4 productos o más) -->
+        <label class="orden-box" id="ordenBox" hidden>
+          <span class="orden-label">Ordenar</span>
+          <select id="ordenSelect" aria-label="Ordenar productos">
+            <option value="recomendados">Recomendados</option>
+            <option value="menor">Menor precio</option>
+            <option value="mayor">Mayor precio</option>
+            <option value="ofertas">Ofertas primero</option>
+            <option value="nuevos">Más nuevos</option>
+          </select>
+        </label>
       </div>
-    </article>`).join("") : '<p class="vacio">No encontramos productos con esa búsqueda.</p>';
-}
 
-function pintarCarrito() {
-  const items = productos.filter((p) => carrito[p.id]);
-  const cant = items.reduce((s, p) => s + carrito[p.id], 0);
-  const total = items.reduce((s, p) => s + carrito[p.id] * p.p, 0);
-  $("cuenta").textContent = cant;
-  $("total").textContent = dinero(total);
-  $("pedir").disabled = !cant;
-  $("lineas").innerHTML = cant ? items.map((p) => `
-    <div class="linea">
-      <div><b>${p.n}</b><br><small>${dinero(p.p)}</small></div>
-      <div class="qty"><button data-menos="${p.id}" aria-label="Quitar uno">−</button><span>${carrito[p.id]}</span><button data-mas="${p.id}" aria-label="Agregar uno">+</button></div>
-    </div>`).join("") : '<p class="vacio">Tu pedido está vacío.</p>';
-}
+      <!-- Accesos rápidos a las categorías (script.js los llena) -->
+      <div class="cat-chips" id="catChips" role="toolbar" aria-label="Filtrar por categoría"></div>
 
-function mensajeWA() {
-  const items = productos.filter((p) => carrito[p.id]);
-  const total = items.reduce((s, p) => s + carrito[p.id] * p.p, 0);
-  return "Hola, quiero este pedido:\n" + items.map((p) => `- ${carrito[p.id]} x ${p.n} (${dinero(p.p)})`).join("\n") + "\nTotal: " + dinero(total) + "\n\nEntrega: domicilio o recoger en tienda";
-}
+      <!-- Mientras cargan los productos se ven tarjetas "fantasma" -->
+      <div class="products" id="products">
+        <div class="product esqueleto" aria-hidden="true"><div class="product-media"></div><div class="product-body"><i></i><i></i><i></i></div></div>
+        <div class="product esqueleto" aria-hidden="true"><div class="product-media"></div><div class="product-body"><i></i><i></i><i></i></div></div>
+        <div class="product esqueleto" aria-hidden="true"><div class="product-media"></div><div class="product-body"><i></i><i></i><i></i></div></div>
+        <div class="product esqueleto" aria-hidden="true"><div class="product-media"></div><div class="product-body"><i></i><i></i><i></i></div></div>
+        <div class="product esqueleto" aria-hidden="true"><div class="product-media"></div><div class="product-body"><i></i><i></i><i></i></div></div>
+        <div class="product esqueleto" aria-hidden="true"><div class="product-media"></div><div class="product-body"><i></i><i></i><i></i></div></div>
+      </div>
 
-$("cats").addEventListener("click", (e) => {
-  const b = e.target.closest("button[data-c]");
-  if (!b) return;
-  catActiva = b.dataset.c; pintarCats(); pintarGrid();
-});
-$("buscar").addEventListener("input", (e) => { busqueda = e.target.value; pintarGrid(); });
-$("grid").addEventListener("click", (e) => {
-  const b = e.target.closest("button[data-id]");
-  if (!b || b.disabled) return;
-  const id = +b.dataset.id;
-  carrito[id] = (carrito[id] || 0) + 1;
-  pintarCarrito();
-});
-$("lineas").addEventListener("click", (e) => {
-  const m = e.target.closest("[data-mas]"), n = e.target.closest("[data-menos]");
-  if (m) carrito[+m.dataset.mas]++;
-  if (n) { carrito[+n.dataset.menos]--; if (!carrito[+n.dataset.menos]) delete carrito[+n.dataset.menos]; }
-  pintarCarrito();
-});
-$("abrirCarrito").addEventListener("click", () => $("panel").classList.add("abierto"));
-$("cerrarCarrito").addEventListener("click", () => $("panel").classList.remove("abierto"));
-$("pedir").addEventListener("click", () => {
-  $("mensaje").textContent = mensajeWA();
-  $("modal").classList.add("abierto");
-});
-$("cerrarModal").addEventListener("click", () => $("modal").classList.remove("abierto"));
-$("modal").addEventListener("click", (e) => { if (e.target.id === "modal") $("modal").classList.remove("abierto"); });
+      <!-- "Ver más": aparece solo si hay más de 12 productos (script.js) -->
+      <div class="ver-mas-box" id="verMasBox" hidden>
+        <p class="ver-mas-info">Viendo <strong id="verMasCuenta"></strong> productos</p>
+        <div class="ver-mas-progreso" aria-hidden="true"><span id="verMasBarra"></span></div>
+        <button type="button" class="ver-mas" id="verMas">
+          Ver más productos
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+        </button>
+      </div>
+    </section>
 
-pintarCats(); pintarGrid(); pintarCarrito();
-</script>
+    
+  </main>
+  <div class="modal" id="cartModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="close" id="closeCart">×</button>
+      <span class="eyebrow">Tu pedido</span>
+      <h2>Productos seleccionados</h2>
+      <div id="cartItems"></div>
+      <!-- Cupón de descuento: solo aparece si la tienda tiene el paquete de cupones -->
+      <div class="cupon-box" id="cuponBox" hidden>
+        <button type="button" class="cupon-abrir" id="cuponAbrir">🎟️ ¿Tienes un cupón de descuento?</button>
+        <div class="cupon-form" id="cuponForm" hidden>
+          <input id="cuponInput" type="text" maxlength="20" placeholder="Escribe tu cupón" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código del cupón">
+          <button type="button" id="cuponAplicar">Aplicar</button>
+        </div>
+        <div class="cupon-ok" id="cuponOk" hidden>
+          <span id="cuponOkTxt"></span>
+          <button type="button" id="cuponQuitar">Quitar</button>
+        </div>
+        <p class="cupon-msg" id="cuponMsg" role="status" aria-live="polite"></p>
+      </div>
+      <div class="cart-linea" id="cartSubtotal" hidden><span>Subtotal</span><span id="cartSubtotalVal"></span></div>
+      <div class="cart-linea cart-desc" id="cartDescuento" hidden><span>Descuento del cupón</span><span id="cartDescVal"></span></div>
+      <div class="cart-total">
+        <span>Total estimado</span>
+        <strong id="cartTotal">$0</strong>
+      </div>
+      <p class="nota-domicilio" id="notaDomicilio" hidden>🛵 El valor del domicilio te lo confirma la tienda por WhatsApp.</p>
+
+      <!-- Datos del comprador: se recuerdan en este navegador para la próxima compra -->
+      <form id="datosCliente" class="datos-cliente" novalidate>
+        <h3>Tus datos</h3>
+
+        <label class="dc-campo">
+          <span>Nombre</span>
+          <input id="dcNombre" type="text" maxlength="80" autocomplete="name" placeholder="¿A nombre de quién va el pedido?">
+        </label>
+
+        <fieldset class="dc-grupo">
+          <legend>¿Cómo lo recibes?</legend>
+          <div class="dc-opciones">
+            <label class="dc-opcion"><input type="radio" name="dcEntrega" value="domicilio"><span>🛵 Domicilio</span></label>
+            <label class="dc-opcion"><input type="radio" name="dcEntrega" value="recoger"><span>🏪 Recoger en tienda</span></label>
+          </div>
+        </fieldset>
+
+        <div id="dcDomicilio" class="dc-domicilio" hidden>
+          <label class="dc-campo">
+            <span>Dirección</span>
+            <input id="dcDireccion" type="text" maxlength="150" autocomplete="street-address" placeholder="Ej: Cra 12 #8-45">
+          </label>
+          <label class="dc-campo">
+            <span>Barrio y ciudad</span>
+            <input id="dcBarrio" type="text" maxlength="80" placeholder="Ej: Santa Clara, Ocaña" autocomplete="address-level2">
+          </label>
+          <label class="dc-campo">
+            <span>Punto de referencia <small>(opcional)</small></span>
+            <input id="dcReferencia" type="text" maxlength="150" placeholder="Ej: frente a la panadería">
+          </label>
+        </div>
+        <p id="dcRecoger" class="dc-info" hidden></p>
+
+        <fieldset class="dc-grupo">
+          <legend>Forma de pago</legend>
+          <div class="dc-opciones">
+            <label class="dc-opcion"><input type="radio" name="dcPago" value="efectivo"><span>💵 Efectivo</span></label>
+            <label class="dc-opcion"><input type="radio" name="dcPago" value="nequi"><span>📱 Nequi</span></label>
+            <label class="dc-opcion"><input type="radio" name="dcPago" value="transferencia"><span>🏦 Transferencia</span></label>
+            <label class="dc-opcion" data-credito="datafono" hidden><input type="radio" name="dcPago" value="datafono"><span>💳 Datáfono (tarjeta)</span></label>
+            <label class="dc-opcion" data-credito="addi" hidden><input type="radio" name="dcPago" value="addi"><span>💳 Addi</span></label>
+            <label class="dc-opcion" data-credito="sistecredito" hidden><input type="radio" name="dcPago" value="sistecredito"><span>💳 Sistecrédito</span></label>
+          </div>
+          <p class="dc-info" id="dcDatafonoInfo" hidden>💳 Pagas con tarjeta débito o crédito al recibir tu pedido o en la tienda.</p>
+          <p class="dc-info" id="dcCreditoInfo" hidden>💳 Pagas a cuotas: la tienda te envía por WhatsApp el link para hacer la compra a crédito.</p>
+        </fieldset>
+
+        <label class="dc-campo">
+          <span>Nota para la tienda <small>(opcional)</small></span>
+          <textarea id="dcNota" maxlength="300" rows="2" placeholder="Algo que quieras que la tienda sepa. Ej: es para regalo"></textarea>
+        </label>
+
+        <p id="dcError" class="dc-error" role="alert"></p>
+
+        <p class="dc-privacidad">
+          🔒 Tus datos solo se usan para preparar y entregar tu pedido. Al enviarlo aceptas la
+          <a id="linkPrivacidad" href="privacidad.html" target="_blank" rel="noopener">política de datos</a>.
+          <button type="button" id="olvidarDatos" class="dc-olvidar" hidden>Borrar mis datos guardados</button>
+        </p>
+      </form>
+
+      <button class="btn btn-whatsapp" id="sendWhatsapp">Enviar pedido por WhatsApp</button>
+      <p class="note">Se abrirá WhatsApp con tu pedido y tus datos. La próxima vez ya estarán llenos.</p>
+    </div>
+  </div>
+  <!-- FICHA DEL PRODUCTO: se abre al tocar un producto o al entrar por su link (/tienda?p=ID) -->
+  <div class="modal ficha-modal" id="fichaModal" aria-hidden="true">
+    <article class="ficha" role="dialog" aria-modal="true" aria-labelledby="fichaNombre" tabindex="-1">
+      <button type="button" class="ficha-cerrar" id="fichaCerrar" aria-label="Cerrar">✕</button>
+      <span class="ficha-tirador" aria-hidden="true"></span>
+      <div class="ficha-media">
+        <div class="ficha-track" id="fichaTrack" tabindex="0" aria-label="Fotos del producto"></div>
+        <button type="button" class="media-nav prev" id="fichaPrev" aria-label="Foto anterior">‹</button>
+        <button type="button" class="media-nav next" id="fichaNext" aria-label="Foto siguiente">›</button>
+        <div class="insignias" id="fichaInsignias"></div>
+        <span class="ficha-zoom" aria-hidden="true">Toca para ampliar</span>
+        <div class="ficha-thumbs" id="fichaThumbs"></div>
+      </div>
+      <div class="ficha-info">
+        <span class="eyebrow ficha-cat" id="fichaCat"></span>
+        <h2 class="ficha-nombre" id="fichaNombre"></h2>
+        <div class="ficha-precio" id="fichaPrecio"></div>
+        <div class="ficha-cuenta" id="fichaCuenta" hidden></div>
+        <p class="ficha-desc" id="fichaDesc"></p>
+        <fieldset class="ficha-opciones" id="fichaOpcionesBox">
+          <legend>Elige una opción</legend>
+          <div class="ficha-chips" id="fichaOpciones"></div>
+        </fieldset>
+        <div class="ficha-encargo" id="fichaEncargo" hidden>
+          <p><strong>📦 Bajo pedido</strong> · Se fabrica o se trae cuando lo pides.<span id="fichaEncargoTiempo"></span></p>
+          <label for="fichaPersonaliza">¿Lo quieres diferente? <small>(opcional)</small></label>
+          <textarea id="fichaPersonaliza" maxlength="150" rows="2" placeholder="Ej: en color negro, talla M, con mi nombre…"></textarea>
+        </div>
+        <div class="ficha-acciones">
+          <button type="button" class="add ficha-add" id="fichaAdd"><span>Añadir al pedido</span></button>
+          <button type="button" class="ficha-compartir" id="fichaCompartir" aria-label="Compartir producto" title="Compartir">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+          </button>
+        </div>
+        <button type="button" class="ficha-ver-pedido" id="fichaVerPedido" hidden>Ver mi pedido →</button>
+        <p class="ficha-nota">🛵 Haces el pedido por WhatsApp y la tienda te confirma disponibilidad y envío.</p>
+        <!-- Productos relacionados (script.js) -->
+        <section class="ficha-rel" id="fichaRel" hidden aria-labelledby="fichaRelTitulo">
+          <h3 id="fichaRelTitulo">También te puede gustar</h3>
+          <div class="rel-fila" id="fichaRelFila"></div>
+        </section>
+      </div>
+    </article>
+  </div>
+
+  <div class="modal" id="imgModal" aria-hidden="true">
+  <button class="img-close" id="imgClose" aria-label="Cerrar">✕</button>
+  <div class="img-modal-content">
+    <button class="img-nav prev" id="imgPrev" aria-label="Foto anterior">‹</button>
+    <img id="imgBig" alt="Foto del producto ampliada">
+    <button class="img-nav next" id="imgNext" aria-label="Foto siguiente">›</button>
+    <div id="imgThumbs" class="img-thumbs"></div>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+
+<!-- Barra del pedido: aparece cuando hay productos en el carrito -->
+<button type="button" class="barra-pedido" id="barraPedido" hidden>
+  <span class="bp-cant" id="bpCant">0</span>
+  <span class="bp-texto"><small>Tu pedido</small><strong id="bpTotal">$0</strong></span>
+  <span class="bp-ver">Ver pedido <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+</button>
+
+<!-- Botón flotante de WhatsApp: tienda.js le pone el número de la tienda -->
+<a id="waFlotante" class="wa-flotante" href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" hidden>
+  <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></svg>
+</a>
+
+
+
+
+<footer class="footer" id="footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      
+      <div class="footer-social" id="footerSocial"></div>
+      <div id="footerUbicacion"></div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul class="footer-list" id="footerContacto"></ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Explora</h4>
+      <ul class="footer-list" id="footerCats"></ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom" id="footerCopy"></div>
+  <a class="hecho-con" data-exhibe href="#" aria-label="Hecho con LinkTalogo, pedido a un clic: crea tu catálogo">
+    <span>Hecho con</span>
+    <b><i class="ep-icono" aria-hidden="true"></i> LinkTalogo</b>
+    <em>· Crea el tuyo</em>
+  </a>
+</footer>
+
+
+  <script defer src="tienda.js"></script>
+<script defer src="demo.js"></script>
+<script defer src="compartir.js"></script>
+<script defer src="script.js"></script>
+<script defer src="promos.js"></script>
+
+  
 </body>
+
 </html>
