@@ -51,20 +51,20 @@
 
   // Productos de ejemplo: [nombre, categoría, precio, precio oferta, emoji, color, tallas]
   const LISTA = [
+    ["Perfume floral rosa 100 ml", 3, 120000, null, "🌺", "#FBE9F3", ["100 ml"], "perfume-floral.jpg"],
+    ["Perfume fresco masculino 100 ml", 3, 135000, null, "🧴", "#E6EEF7", ["100 ml"], "perfume-fresco.jpg"],
+    ["Set de joyas corazón", 2, 65000, null, "💎", "#FFF4D6", ["Única"], "joyas-corazon.jpg"],
+    ["Anillo solitario dorado", 2, 58000, null, "💍", "#FFF4D6", ["6", "7", "8"], "anillo-solitario.jpg"],
+    ["Pantalón chino negro", 1, 85000, null, "👖", "#ECEBEF", ["30", "32", "34", "36"], "pantalon-chino.jpg"],
+    ["Pantalón wide negro", 1, 79000, 69000, "👖", "#ECEBEF", ["S", "M", "L"], "pantalon-wide.jpg"],
+    ["Chaqueta acolchada gris", 1, 120000, null, "🧥", "#E7E9EE", ["S", "M", "L", "XL"], "chaqueta-gris.jpg"],
     ["Body negro de encaje", 1, 35000, null, "🖤", "#ECEBEF", ["S", "M", "L"]],
     ["Blusa rosa básica", 1, 28000, 24000, "🌸", "#FCE4EC", ["S", "M", "L"]],
     ["Jean wide de tiro alto", 1, 65000, null, "👖", "#DDEBF7", ["8", "10", "12", "14"]],
-    ["Chaleco de punto", 1, 42000, null, "🧶", "#FFF4D6", ["Única"]],
-    ["Blusa de lunares", 1, 38000, null, "🎀", "#FDE7EF", ["S", "M", "L"]],
-    ["Short denim", 1, 40000, null, "🩳", "#E3EEF9", ["6", "8", "10", "12"]],
     ["Vestido verde", 1, 55000, 46000, "💚", "#E2F5EA", ["S", "M"]],
-    ["Bolso blanco", 2, 58000, null, "👜", "#F5F5F5", ["Única"]],
-    ["Gorra negra", 2, 30000, null, "🧢", "#EEEEEE", ["Única"]],
-    ["Perfume floral 100 ml", 3, 120000, null, "🌺", "#FBE9F3", ["100 ml"]],
-    ["Perfume amaderado 100 ml", 3, 135000, null, "🪵", "#F3EBDD", ["100 ml"]],
     ["Tenis blancos", 4, 95000, null, "👟", "#F2F2F7", ["38", "39", "40", "41"]]
   ];
-  const PRENDAS = LISTA.map(([nombre, cat, precio, oferta, emoji, color, tallas], i) => {
+  const PRENDAS = LISTA.map(([nombre, cat, precio, oferta, emoji, color, tallas, photo], i) => {
     const id = i + 1;
     return {
       id,
@@ -76,12 +76,12 @@
       oferta_hasta: null,
       categoria_id: cat,
       categorias: { nombre: catPorId[cat].nombre },
-      imagen: foto(color, emoji, nombre),
+      imagen: photo ? "img/demo/" + photo : foto(color, emoji, nombre),
       creado_en: new Date(Date.UTC(2026, 10, 1 + i)).toISOString(),
       por_encargo: false,
       encargo_tiempo: "",
       tallas: tallas.map((t, j) => ({ id: id * 100 + j, talla: t, disponible: true })),
-      imagenes_prenda: [{ url: foto(color, emoji, nombre + " (2)"), orden: 1 }]
+      imagenes_prenda: [{ url: photo ? "img/demo/" + photo : foto(color, emoji, nombre + " (2)"), orden: 1 }]
     };
   });
 
