@@ -73,3 +73,24 @@
   addEventListener("scroll", pintar, { passive: true });
   pintar();
 })();
+
+/* Contadores de la portada: suben al verse, sin animación si el visitante la desactiva */
+(() => {
+  const cifras = document.querySelectorAll("[data-contar]");
+  if (!cifras.length || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver((entradas) => {
+    entradas.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      const el = e.target, meta = +el.dataset.contar, t0 = performance.now();
+      const paso = (t) => {
+        const k = Math.min((t - t0) / 1400, 1);
+        el.textContent = Math.round(meta * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(paso);
+        else el.textContent = el.dataset.mas ? "1k+" : meta;
+      };
+      requestAnimationFrame(paso);
+    });
+  }, { threshold: .5 });
+  cifras.forEach((c) => io.observe(c));
+})();

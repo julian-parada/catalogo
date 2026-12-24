@@ -350,3 +350,9 @@ p{margin:0}
 .enlaces{display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:10px 28px; margin:0; padding:0; list-style:none}
 .enlaces a{display:block; padding:10px 0; border-bottom:1px solid var(--linea); color:var(--tinta); font-weight:600; text-decoration:none}
 .enlaces a:hover{color:var(--violeta)}
+
+/* Cifras de la portada, con contador animado */
+.cifras{display:flex; gap:28px; margin-top:22px; flex-wrap:wrap}
+.cifra b{display:block; font-size:2rem; font-weight:800; line-height:1.1; color:var(--tinta)}
+.cifra span{font-size:.92rem; color:var(--tinta-2)}
+@media (prefers-reduced-motion: reduce){ .cifra b{transition:none} }
