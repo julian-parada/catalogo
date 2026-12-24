@@ -28,7 +28,7 @@
     portada_boton: "Ver catálogo",
     portada_velo: true,
     portada_encuadre: "centro",
-    whatsapp: "573000000000",
+    whatsapp: "573001234567",
     instagram_url: "https://instagram.com",
     tiktok_url: "",
     facebook_url: "",

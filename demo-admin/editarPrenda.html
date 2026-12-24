@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+
+  <title>Demo · Editar producto — Admin</title>
+
+  <link rel="stylesheet" href="../agregarPrenda.css">
+  <link rel="stylesheet" href="../admin-nav.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+ <script src="../demo-admin-mock.js"></script>
+<script src="../supabaseConfig.js"></script>
+<script src="../utils.js"></script>         <!-- 👈 NUEVA LÍNEA -->
+<script src="../tema.js"></script>
+<script src="../tienda.js"></script>
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+</head>
+
+<body>
+  <div style="background:#fff3c4;color:#5c4400;text-align:center;font:600 14px system-ui,sans-serif;padding:8px 12px;position:relative;z-index:9999">Panel de <b>demostración</b> de TiendaXY: prueba lo que quieras. Al recargar o cerrar sesión todo vuelve a como estaba. <a href="/" style="color:inherit;font-weight:800">Volver a LinkTalogo</a></div>
+
+  <main class="admin-shell">
+
+    <!-- ================= HEADER ================= -->
+    <header class="admin-header">
+          <a href="index.html" class="brand-unificado" id="adminBrand"></a>
+        </div>
+      </a>
+
+      <div class="header-right">
+
+       
+        <a href="admin.html#cambiar-clave" class="logout-btn"><span>🔑</span> <em class="txt-largo">Cambiar contraseña</em></a>
+
+       
+        <button class="logout-btn" id="logoutBtn">
+          <span>↪</span>
+          Cerrar sesión
+        </button>
+
+      </div>
+
+    </header>
+
+    <!-- NAVEGACIÓN DEL PANEL (la misma en las 4 páginas; tema.js le agrega ?t= a "Ver mi tienda") -->
+    <nav class="admin-nav" aria-label="Panel">
+      <a href="admin.html" aria-current="page"><span class="nav-ico">▤</span> Mis productos</a>
+      <a href="agregarPrenda.html"><span class="nav-ico">＋</span> Agregar producto</a>
+      <a href="ajustes.html"><span class="nav-ico">✎</span> Mi tienda</a>
+      <a href="promociones.html" class="nav-promos" hidden><span class="nav-ico">🎁</span> Promociones</a>
+      <a href="index.html" class="admin-nav-ext" target="_blank" rel="noopener"><span class="nav-ico">↗</span> Ver mi tienda</a>
+    </nav>
+
+
+    
+
+
+    <!-- ================= INTRO ================= -->
+    <section class="page-intro">
+
+      <div>
+
+        <span class="eyebrow">
+          GESTIÓN DEL CATÁLOGO
+        </span>
+
+        <h2>
+          Editar <strong>producto</strong>
+        </h2>
+
+        <p>
+          Actualiza la información, las fotos y las opciones del producto.
+        </p>
+
+      </div>
+
+
+
+    </section>
+
+
+    <!-- ================= NAVEGACIÓN ================= -->
+
+
+
+    <!-- ================= CONTENIDO ================= -->
+
+    <section class="form-layout">
+
+      <!-- FORMULARIO -->
+
+      <div class="form-card">
+
+        <div class="form-card-header">
+
+          <div>
+
+            <span class="section-kicker">
+              EDITAR PRODUCTO
+            </span>
+
+            <h3>
+              Información del producto
+            </h3>
+
+          </div>
+
+          <span class="required-label">
+            * CAMPOS REQUERIDOS
+          </span>
+
+        </div>
+
+
+        <form class="admin-form" id="editForm">
+
+          <div class="form-grid">
+
+
+            <!-- NOMBRE -->
+
+            <div class="field field-full">
+
+              <label for="nombre">
+                Nombre del producto <span>*</span>
+              </label>
+
+              <div class="input-box">
+
+                <span class="field-icon">
+                  ✦
+                </span>
+
+                <input
+                  type="text"
+                  id="nombre"
+                  placeholder="Ej. Reloj clásico dorado"
+                  required
+                >
+
+              </div>
+
+            </div>
+
+
+            <!-- CATEGORÍA -->
+
+            <div class="field">
+
+              <label for="categoria">
+                Categoría <span>*</span>
+              </label>
+
+              <div class="input-box">
+
+                <span class="field-icon">
+                  ◈
+                </span>
+
+                <input
+                  type="text"
+                  id="categoria"
+                  placeholder="Ej. Relojes"
+                  required
+                  list="categoriasList"
+                >
+
+              </div>
+
+              <datalist id="categoriasList"></datalist>
+
+            </div>
+
+
+            <!-- PRECIO -->
+
+            <div class="field">
+
+              <label for="precio">
+                Precio <span>*</span>
+              </label>
+
+              <div class="input-box price-input">
+
+                <span class="currency">
+                  $
+                </span>
+
+                <input
+                  type="number"
+                  id="precio"
+                  placeholder="70000"
+                  min="0"
+                  required
+                >
+
+                <span class="currency-label">
+                  COP
+                </span>
+
+              </div>
+              <small id="notaOferta">La promoción dura 10 días y luego vuelve sola al precio normal.</small>
+
+            </div>
+
+
+            <!-- PRECIO OFERTA -->
+
+            <div class="field">
+
+              <label for="precioOferta">
+                Precio de oferta
+              </label>
+
+              <div class="input-box price-input">
+
+                <span class="currency">
+                  $
+                </span>
+
+                <input
+                  type="number"
+                  id="precioOferta"
+                  placeholder="Opcional"
+                  min="0"
+                >
+
+                <span class="currency-label">
+                  COP
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <!-- La foto principal se maneja en la sección "Fotos" de abajo -->
+            <input type="hidden" id="imagen">
+
+            <div class="field field-full">
+              <label>Fotos</label>
+              <a href="#fotosCard" class="ir-fotos">▣ Cambiar o agregar fotos ↓</a>
+            </div>
+
+
+            <!-- DESCRIPCIÓN -->
+
+            <div class="field field-full">
+
+              <label for="descripcion">
+                Descripción
+              </label>
+
+              <textarea
+                id="descripcion"
+                placeholder="Describe brevemente el producto, material, estilo, detalles..."
+              ></textarea>
+
+            </div>
+
+            <div class="field field-full campo-encargo" id="campoEncargo" hidden>
+              <label class="encargo-check">
+                <input type="checkbox" id="porEncargo">
+                <span><strong>📦 Bajo pedido</strong> · lo fabrico o lo traigo por encargo</span>
+              </label>
+              <small>Márcalo si lo fabricas cuando te lo piden o si lo traes de otra ciudad. En la tienda sale «Bajo pedido» y el cliente puede escribir cómo lo quiere: otro color, talla, tamaño, nombre…</small>
+              <div class="input-box encargo-tiempo" id="encargoTiempoBox" hidden>
+                <span class="field-icon">⏱</span>
+                <input type="text" id="encargoTiempo" maxlength="60" placeholder="Tiempo de entrega (opcional). Ej: 5 a 8 días">
+              </div>
+            </div>
+
+          </div>
+
+
+          <!-- MENSAJE -->
+
+          <div
+            class="form-msg"
+            id="formMsg"
+          ></div>
+
+
+          <!-- BOTONES -->
+
+          <div class="form-actions">
+
+            <a
+              href="admin.html"
+              class="cancel-btn"
+            >
+              Cancelar
+            </a>
+
+            <button
+              type="submit"
+              class="submit-btn"
+            >
+
+              <span>
+                ✓
+              </span>
+
+              GUARDAR CAMBIOS
+
+              <strong>
+                →
+              </strong>
+
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+
+      <!-- ================= PREVIEW ================= -->
+
+      <aside class="side-card">
+
+        <div class="preview-head">
+
+          <span class="section-kicker">
+            VISTA RÁPIDA
+          </span>
+
+          <span class="preview-status">
+            EDITANDO
+          </span>
+
+        </div>
+
+
+        <div
+          class="preview-image"
+          id="imagePreview"
+        >
+
+          <div class="preview-placeholder">
+
+            <span>
+              ▣
+            </span>
+
+            <p>
+              Imagen del producto
+            </p>
+
+            <small>
+              La imagen actual aparecerá aquí
+            </small>
+
+          </div>
+
+        </div>
+
+
+        <div class="preview-copy">
+
+          <span
+            class="preview-category"
+            id="previewCategory"
+          >
+            CATEGORÍA
+          </span>
+
+          <h3 id="previewName">
+            Nombre del producto
+          </h3>
+
+          <strong id="previewPrice">
+            $0
+          </strong>
+
+        </div>
+
+
+        <div class="preview-divider"></div>
+
+
+        <div class="quick-tip">
+
+          <div class="tip-icon">
+            ✓
+          </div>
+
+          <div>
+
+            <strong>
+              Consejo
+            </strong>
+
+            <p>
+              Mantén las imágenes y nombres de los productos claros para que el catálogo se vea profesional.
+            </p>
+
+          </div>
+
+        </div>
+
+      </aside>
+
+    </section>
+
+
+    <!-- ================= FOTOS ================= -->
+
+    <section class="sizes-card fotos-card" id="fotosCard">
+      <div class="sizes-header">
+        <div>
+          <span class="section-kicker">GALERÍA</span>
+          <h3>Fotos del producto</h3>
+          <p>La foto <strong>principal</strong> es la que sale primero en el catálogo. Los cambios se guardan al instante.</p>
+        </div>
+        <span class="sizes-icon">▣</span>
+      </div>
+
+      <div id="listaFotos" class="fotos-grid"></div>
+
+      <label class="fotos-subir">
+        <input type="file" id="fotosNuevas" accept="image/*" multiple>
+        <span>＋ Agregar fotos</span>
+      </label>
+      <p class="fotos-msg" id="fotosMsg" role="status"></p>
+    </section>
+
+
+    <!-- ================= TALLAS ================= -->
+
+    <section class="sizes-card">
+
+      <div class="sizes-header">
+
+        <div>
+
+          <span class="section-kicker">
+            INVENTARIO
+          </span>
+
+          <h3>
+            Opciones del producto
+          </h3>
+
+          <p>
+            Lo que el comprador elige antes de añadir (ej. "S negro", "100 ml"). Desmarca lo que se agote: los clientes solo ven lo marcado.
+          </p>
+
+        </div>
+
+        <span class="sizes-icon">
+          ＋
+        </span>
+
+      </div>
+
+
+      <div
+        id="listaTallas"
+        class="sizes-list"
+      ></div>
+
+
+      <form
+        id="addTallaForm"
+        class="add-size-form"
+      >
+
+        <div class="input-box">
+
+          <span class="field-icon">
+            ⌁
+          </span>
+
+          <input
+            type="text"
+            id="nuevaTalla"
+            placeholder="Ej: L negro, L azul"
+          >
+
+        </div>
+
+        <button
+          type="submit"
+          class="submit-btn size-submit"
+        >
+
+          <span>＋</span>
+
+          AGREGAR
+
+          <strong>→</strong>
+
+        </button>
+
+      </form>
+
+    </section>
+
+
+  </main>
+
+
+  <!-- ================= SCRIPTS ================= -->
+
+  
+
+  <script src="../editarPrenda.js"></script>
+
+
+  <!-- ================= PREVIEW ================= -->
+
+  <script>
+
+    const nombreInput =
+      document.getElementById("nombre");
+
+    const categoriaInput =
+      document.getElementById("categoria");
+
+    const precioInput =
+      document.getElementById("precio");
+
+    const imagenInput =
+      document.getElementById("imagen");
+
+
+    const previewName =
+      document.getElementById("previewName");
+
+    const previewCategory =
+      document.getElementById("previewCategory");
+
+    const previewPrice =
+      document.getElementById("previewPrice");
+
+    const imagePreview =
+      document.getElementById("imagePreview");
+
+
+    function updatePreview(){
+
+      previewName.textContent =
+        nombreInput.value.trim() ||
+        "Nombre del producto";
+
+
+      previewCategory.textContent =
+        categoriaInput.value.trim().toUpperCase() ||
+        "CATEGORÍA";
+
+
+      const price =
+        Number(precioInput.value);
+
+
+      previewPrice.textContent =
+        price
+          ? "$" + price.toLocaleString("es-CO")
+          : "$0";
+
+
+      const url =
+        imagenInput.value.trim();
+
+
+      if(url){
+
+        imagePreview.innerHTML = `
+          <img
+            src="${url}"
+            alt="Vista previa"
+            onerror="this.style.display='none';"
+          >
+        `;
+
+      }
+
+    }
+
+
+    nombreInput.addEventListener(
+      "input",
+      updatePreview
+    );
+
+    categoriaInput.addEventListener(
+      "input",
+      updatePreview
+    );
+
+    precioInput.addEventListener(
+      "input",
+      updatePreview
+    );
+
+    imagenInput.addEventListener(
+      "input",
+      updatePreview
+    );
+
+    // Si el producto ya cargó antes que este script, se pinta de una vez
+    updatePreview();
+
+  </script>
+
+<script>(function(){function f(){document.querySelectorAll('a[href^="index.html"]').forEach(function(a){a.setAttribute('href','../demo-tienda.html');a.removeAttribute('target');});}document.addEventListener('DOMContentLoaded',f);setTimeout(f,800);setTimeout(f,2500);})();</script>
+</body>
+</html>

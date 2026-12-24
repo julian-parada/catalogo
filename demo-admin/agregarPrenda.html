@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>Demo · Agregar producto — Admin</title>
+  <link rel="stylesheet" href="../agregarPrenda.css">
+  <link rel="stylesheet" href="../admin-nav.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../demo-admin-mock.js"></script>
+<script src="../supabaseConfig.js"></script>
+<script src="../utils.js"></script>         <!-- 👈 NUEVA LÍNEA -->
+<script src="../tema.js"></script>
+<script src="../tienda.js"></script>
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+  <div style="background:#fff3c4;color:#5c4400;text-align:center;font:600 14px system-ui,sans-serif;padding:8px 12px;position:relative;z-index:9999">Panel de <b>demostración</b> de TiendaXY: prueba lo que quieras. Al recargar o cerrar sesión todo vuelve a como estaba. <a href="/" style="color:inherit;font-weight:800">Volver a LinkTalogo</a></div>
+
+  <main class="admin-shell">
+
+    <!-- HEADER -->
+    <header class="admin-header">
+      
+      
+        <div>
+          
+          <a href="index.html" class="brand-unificado" id="adminBrand"></a>
+        </div>
+      </a>
+
+      <div class="header-right">
+        
+
+        <a href="admin.html#cambiar-clave" class="logout-btn"><span>🔑</span> <em class="txt-largo">Cambiar contraseña</em></a>
+        
+
+        <button class="logout-btn" id="logoutBtn">
+          <span>↪</span>
+          Cerrar sesión
+        </button>
+      </div>
+    </header>
+
+    <!-- NAVEGACIÓN DEL PANEL (la misma en las 4 páginas; tema.js le agrega ?t= a "Ver mi tienda") -->
+    <nav class="admin-nav" aria-label="Panel">
+      <a href="admin.html"><span class="nav-ico">▤</span> Mis productos</a>
+      <a href="agregarPrenda.html" aria-current="page"><span class="nav-ico">＋</span> Agregar producto</a>
+      <a href="ajustes.html"><span class="nav-ico">✎</span> Mi tienda</a>
+      <a href="promociones.html" class="nav-promos" hidden><span class="nav-ico">🎁</span> Promociones</a>
+      <a href="index.html" class="admin-nav-ext" target="_blank" rel="noopener"><span class="nav-ico">↗</span> Ver mi tienda</a>
+    </nav>
+
+
+
+    <!-- INTRO -->
+    <section class="page-intro">
+      <div>
+        <span class="eyebrow">GESTIÓN DEL CATÁLOGO</span>
+        <h2>Agregar <strong>producto</strong></h2>
+        <p>Completa la información y publica un nuevo producto en tu catálogo.</p>
+        
+      </div>
+    </section>
+
+    
+    
+
+
+    <!-- NAV -->
+    
+
+
+    <!-- FORMULARIO -->
+    <section class="form-layout">
+
+      <div class="form-card">
+
+        <div class="form-card-header">
+          <div>
+            <span class="section-kicker">NUEVO PRODUCTO</span>
+            <h3>Información del producto</h3>
+          </div>
+          <span class="required-label">* CAMPOS REQUERIDOS</span>
+        </div>
+
+
+        <form class="admin-form" id="addForm">
+
+          <div class="form-grid">
+
+            <div class="field field-full">
+              <label for="nombre">Nombre del producto <span>*</span></label>
+              <div class="input-box">
+                <span class="field-icon">✦</span>
+                <input type="text" id="nombre" placeholder="Ej. Reloj clásico dorado" required>
+              </div>
+            </div>
+
+
+            <div class="field">
+              <label for="categoria">Categoría <span>*</span></label>
+              <div class="input-box">
+                <span class="field-icon">◈</span>
+                <input
+                  type="text"
+                  id="categoria"
+                  placeholder="Ej. Relojes"
+                  required
+                  list="categoriasList"
+                >
+              </div>
+              <datalist id="categoriasList"></datalist>
+            </div>
+
+
+            <div class="field">
+              <label for="precio">Precio <span>*</span></label>
+              <div class="input-box price-input">
+                <span class="currency">$</span>
+                <input type="number" id="precio" placeholder="70000" min="0" required>
+                <span class="currency-label">COP</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="precioOferta">Precio de oferta</label>
+              <div class="input-box price-input">
+                <span class="currency">$</span>
+                <input type="number" id="precioOferta" placeholder="Opcional, deja vacío si no aplica" min="0">
+                <span class="currency-label">COP</span>
+              </div>
+              <small>La promoción dura 10 días y luego vuelve sola al precio normal.</small>
+            </div>
+
+
+            <div class="field field-full">
+              <label for="imagenArchivo">Imagen principal <span>*</span></label>
+              <div class="input-box">
+                <span class="field-icon">▣</span>
+                <input type="file" id="imagenArchivo" accept="image/*" required>
+              </div>
+              <small>Selecciona la foto principal del producto desde tu dispositivo.</small>
+            </div>
+
+
+            <div class="field field-full">
+              <label for="descripcion">Descripción</label>
+              <textarea
+                id="descripcion"
+                placeholder="Describe brevemente el producto, material, estilo, detalles..."
+              ></textarea>
+            </div>
+
+            <div class="field field-full campo-encargo" id="campoEncargo" hidden>
+              <label class="encargo-check">
+                <input type="checkbox" id="porEncargo">
+                <span><strong>📦 Bajo pedido</strong> · lo fabrico o lo traigo por encargo</span>
+              </label>
+              <small>Márcalo si lo fabricas cuando te lo piden o si lo traes de otra ciudad. En la tienda sale «Bajo pedido» y el cliente puede escribir cómo lo quiere: otro color, talla, tamaño, nombre…</small>
+              <div class="input-box encargo-tiempo" id="encargoTiempoBox" hidden>
+                <span class="field-icon">⏱</span>
+                <input type="text" id="encargoTiempo" maxlength="60" placeholder="Tiempo de entrega (opcional). Ej: 5 a 8 días">
+              </div>
+            </div>
+
+
+            <div class="field field-full">
+              <label for="tallas">Opciones <small class="opcional">(opcional)</small></label>
+              <div class="input-box">
+                <span class="field-icon">⌁</span>
+                <input type="text" id="tallas" placeholder="Ej: S negro, M negro, XL azul">
+              </div>
+              <small>Lo que el comprador elige antes de añadir: tallas, colores, ml, sabores… Sepáralas con comas o guiones.
+                Si lo dejas vacío, el producto se pide tal cual.</small>
+              <div class="opciones-vista" id="opcionesVista" hidden></div>
+            </div>
+
+
+            <div class="field field-full">
+              <label for="fotosExtraArchivos">Fotos adicionales</label>
+              <div class="input-box">
+                <span class="field-icon">▣</span>
+                <input type="file" id="fotosExtraArchivos" accept="image/*" multiple>
+              </div>
+              <small>Agrega hasta 10 fotos (de una en una o varias a la vez) para mostrar diferentes ángulos.</small>
+              <div class="fotos-extra" id="fotosExtraLista" hidden></div>
+            </div>
+
+          </div>
+
+
+          <div class="form-msg" id="formMsg"></div>
+
+
+          <div class="form-actions">
+            <a href="admin.html" class="cancel-btn">Cancelar</a>
+
+            <button type="submit" class="submit-btn">
+              <span>＋</span>
+              AGREGAR PRODUCTO
+              <strong>→</strong>
+            </button>
+          </div>
+
+        </form>
+      </div>
+
+
+      <!-- PREVIEW / AYUDA -->
+      <aside class="side-card">
+
+        <div class="preview-head">
+          <span class="section-kicker">VISTA RÁPIDA</span>
+          <span class="preview-status">BORRADOR</span>
+        </div>
+
+        <div class="preview-image" id="imagePreview">
+          <div class="preview-placeholder">
+            <span>▣</span>
+            <p>La imagen aparecerá aquí</p>
+            <small>Selecciona una foto en el campo de imagen</small>
+          </div>
+        </div>
+
+        <div class="preview-copy">
+          <span class="preview-category" id="previewCategory">CATEGORÍA</span>
+          <h3 id="previewName">Nombre del producto</h3>
+          <strong id="previewPrice">$0</strong>
+        </div>
+
+        <div class="preview-divider"></div>
+
+        <div class="quick-tip">
+          <div class="tip-icon">✓</div>
+          <div>
+            <strong>Consejo</strong>
+            <p>Usa una imagen clara del producto y un nombre fácil de identificar.</p>
+          </div>
+        </div>
+
+      </aside>
+
+    </section>
+
+  </main>
+
+
+  
+  <script src="../agregarPrenda.js"></script>
+
+  <script>
+    // Ayudas visuales que no alteran la lógica de agregarPrenda.js
+    const nombreInput = document.getElementById("nombre");
+    const categoriaInput = document.getElementById("categoria");
+    const precioInput = document.getElementById("precio");
+    const imagenInput = document.getElementById("imagenArchivo");
+
+    const previewName = document.getElementById("previewName");
+    const previewCategory = document.getElementById("previewCategory");
+    const previewPrice = document.getElementById("previewPrice");
+    const imagePreview = document.getElementById("imagePreview");
+
+    function updatePreview(){
+      previewName.textContent = nombreInput.value.trim() || "Nombre del producto";
+      previewCategory.textContent = categoriaInput.value.trim().toUpperCase() || "CATEGORÍA";
+
+      const price = Number(precioInput.value);
+      previewPrice.textContent = price
+        ? "$" + price.toLocaleString("es-CO")
+        : "$0";
+    }
+
+    nombreInput.addEventListener("input", updatePreview);
+    categoriaInput.addEventListener("input", updatePreview);
+    precioInput.addEventListener("input", updatePreview);
+
+    // Vista previa de la imagen: ahora lee el archivo seleccionado, no una URL
+    imagenInput.addEventListener("change", function(){
+      const file = this.files[0];
+
+      if(!file){
+        imagePreview.innerHTML = `
+          <div class="preview-placeholder">
+            <span>▣</span>
+            <p>La imagen aparecerá aquí</p>
+            <small>Selecciona una foto en el campo de imagen</small>
+          </div>
+        `;
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        imagePreview.innerHTML = `<img src="${e.target.result}" alt="Vista previa">`;
+      };
+      reader.readAsDataURL(file);
+    });
+
+
+  </script>
+<script>(function(){function f(){document.querySelectorAll('a[href^="index.html"]').forEach(function(a){a.setAttribute('href','../demo-tienda.html');a.removeAttribute('target');});}document.addEventListener('DOMContentLoaded',f);setTimeout(f,800);setTimeout(f,2500);})();</script>
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>Demo · Mi tienda — Admin</title>
+
+  <link rel="stylesheet" href="../agregarPrenda.css">
+  <link rel="stylesheet" href="../ajustes.css">
+  <link rel="stylesheet" href="../admin-nav.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../demo-admin-mock.js"></script>
+<script src="../supabaseConfig.js"></script>
+  <script src="../utils.js"></script>
+  <script src="../tema.js"></script>
+  <script src="../tienda.js"></script>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+</head>
+<body class="pagina-ajustes">
+  <div style="background:#fff3c4;color:#5c4400;text-align:center;font:600 14px system-ui,sans-serif;padding:8px 12px;position:relative;z-index:9999">Panel de <b>demostración</b> de TiendaXY: prueba lo que quieras. Al recargar o cerrar sesión todo vuelve a como estaba. <a href="/" style="color:inherit;font-weight:800">Volver a LinkTalogo</a></div>
+
+  <main class="admin-shell">
+
+    <!-- ENCABEZADO -->
+    <header class="admin-header">
+      <a href="index.html" class="brand-unificado" id="adminBrand"></a>
+      <div class="header-right">
+        <a href="admin.html#cambiar-clave" class="logout-btn"><span>🔑</span> <em class="txt-largo">Cambiar contraseña</em></a>
+        <button class="logout-btn" id="logoutBtn" type="button">
+          <span>↪</span> Cerrar sesión
+        </button>
+      </div>
+    </header>
+
+    <!-- NAVEGACIÓN DEL PANEL (la misma en las 4 páginas; tema.js le agrega ?t= a "Ver mi tienda") -->
+    <nav class="admin-nav" aria-label="Panel">
+      <a href="admin.html"><span class="nav-ico">▤</span> Mis productos</a>
+      <a href="agregarPrenda.html"><span class="nav-ico">＋</span> Agregar producto</a>
+      <a href="ajustes.html" aria-current="page"><span class="nav-ico">✎</span> Mi tienda</a>
+      <a href="promociones.html" class="nav-promos" hidden><span class="nav-ico">🎁</span> Promociones</a>
+      <a href="index.html" class="admin-nav-ext" target="_blank" rel="noopener"><span class="nav-ico">↗</span> Ver mi tienda</a>
+    </nav>
+
+
+    <!-- INTRO -->
+    <section class="aj-intro">
+      <div>
+        <span class="eyebrow">PANEL DE TU TIENDA</span>
+        <h2>Mi <strong>tienda</strong></h2>
+        <p>Nombre, colores, letra y textos de tu catálogo. Los cambios se ven en la tienda al guardar.</p>
+      </div>
+    </section>
+
+    <div class="aj-layout">
+
+      <!-- MENÚ DE SECCIONES (en el celular se vuelve una fila deslizable) -->
+      <nav class="aj-nav" aria-label="Secciones">
+        <a href="#sec-identidad" class="activo">Identidad</a>
+        <a href="#sec-estilo">Colores y letra</a>
+        <a href="#sec-contacto">Contacto</a>
+        <a href="#sec-portada">Portada</a>
+        <a href="#sec-catalogo">Catálogo y pedidos</a>
+        <a href="#sec-pie">Pie de página</a>
+      </nav>
+
+      <form class="ajustes" id="tiendaForm" novalidate>
+
+        <!-- 01 IDENTIDAD -->
+        <section class="aj-card" id="sec-identidad">
+          <header class="aj-card-head">
+            <span class="section-kicker">01 · IDENTIDAD</span>
+            <h3>Nombre y logo</h3>
+          </header>
+          <div class="aj-card-body">
+
+            <div class="aj-campo">
+              <label for="nombre_tienda">Nombre de la tienda <span class="req">*</span></label>
+              <input type="text" id="nombre_tienda" maxlength="60" placeholder="Ej. LookShop">
+              <small>Sale arriba en la tienda, en la pestaña del navegador y en el pie de página.</small>
+            </div>
+
+            <div class="aj-campo">
+              <label for="logoArchivo">Logo</label>
+              <div class="aj-media">
+                <div class="media-preview logo-preview" id="logoPreview"></div>
+                <div class="aj-media-acciones">
+                  <label class="aj-archivo">
+                    <input type="file" id="logoArchivo" accept="image/*">
+                    <span>Subir logo</span>
+                  </label>
+                  <label class="check"><input type="checkbox" id="quitar_logo"> Quitar el logo</label>
+                  <label class="check"><input type="checkbox" id="mostrar_nombre"> Mostrar el nombre junto al logo</label>
+                </div>
+              </div>
+              <small>Lo ideal es un PNG con fondo transparente. Se ajusta solo de tamaño.</small>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 02 ESTILO -->
+        <section class="aj-card" id="sec-estilo">
+          <header class="aj-card-head">
+            <span class="section-kicker">02 · ESTILO</span>
+            <h3>Colores y letra</h3>
+          </header>
+          <div class="aj-card-body">
+
+            <div class="aj-campo">
+              <label>Colores</label>
+              <div id="paletas" class="aj-paletas"></div>
+              <small>Esta pantalla cambia al instante para que veas cómo queda.</small>
+            </div>
+
+            <div class="aj-campo">
+              <label>Estilo de letra</label>
+              <div id="fuentes" class="aj-fuentes"></div>
+              <small>Se usa en los títulos, el nombre de la tienda y los textos del catálogo.</small>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 03 CONTACTO -->
+        <section class="aj-card" id="sec-contacto">
+          <header class="aj-card-head">
+            <span class="section-kicker">03 · CONTACTO</span>
+            <h3>WhatsApp y redes sociales</h3>
+          </header>
+          <div class="aj-card-body aj-grid">
+
+            <div class="aj-campo aj-full">
+              <label for="whatsapp">WhatsApp de la tienda <span class="req">*</span></label>
+              <input type="text" id="whatsapp" inputmode="numeric" maxlength="20" placeholder="Ej. 3001234567">
+              <small>Aquí llegan los pedidos y las preguntas. Con los 10 dígitos basta, el 57 se agrega solo.</small>
+            </div>
+
+            <div class="aj-campo">
+              <label for="instagram_url">Instagram</label>
+              <input type="text" id="instagram_url" maxlength="255" placeholder="instagram.com/tutienda">
+            </div>
+
+            <div class="aj-campo">
+              <label for="tiktok_url">TikTok</label>
+              <input type="text" id="tiktok_url" maxlength="255" placeholder="tiktok.com/@tutienda">
+            </div>
+
+            <div class="aj-campo aj-full">
+              <label for="facebook_url">Facebook</label>
+              <input type="text" id="facebook_url" maxlength="255" placeholder="facebook.com/tutienda">
+              <small>Las redes salen en el pie de página. Las que dejes vacías no aparecen.</small>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 04 PORTADA -->
+        <section class="aj-card" id="sec-portada">
+          <header class="aj-card-head">
+            <span class="section-kicker">04 · PORTADA</span>
+            <h3>Lo primero que ve el cliente</h3>
+          </header>
+          <div class="aj-card-body aj-grid">
+
+            <div class="aj-campo aj-full">
+              <label for="bannerArchivo">Foto de portada</label>
+              <div class="media-preview banner-preview" id="bannerPreview"></div>
+              <div class="aj-media-acciones aj-media-fila">
+                <label class="aj-archivo">
+                  <input type="file" id="bannerArchivo" accept="image/*">
+                  <span>Subir foto</span>
+                </label>
+                <label class="check"><input type="checkbox" id="quitar_banner"> Quitar la foto</label>
+              </div>
+              <small>Una foto horizontal de tu tienda o de tus productos, <strong>sin textos encima</strong>: el texto lo pones abajo.</small>
+            </div>
+
+            <div class="aj-campo aj-full" id="campoVelo">
+              <label>Sombra sobre la foto</label>
+              <div class="aj-velo" role="radiogroup" aria-label="Sombra sobre la foto">
+                <label><input type="radio" name="portada_velo" value="normal"><span>Normal</span></label>
+                <label><input type="radio" name="portada_velo" value="suave"><span>Suave</span></label>
+                <label><input type="radio" name="portada_velo" value="minimo"><span>Mínima</span></label>
+              </div>
+              <small id="veloAyuda">Con menos sombra se ve más la foto. Si el texto no se lee bien, sube la sombra.</small>
+            </div>
+
+            <div class="aj-campo aj-full" id="campoEncuadre">
+              <label>¿Qué parte de la foto se ve?</label>
+              <div class="aj-velo" role="radiogroup" aria-label="Parte de la foto que se ve">
+                <label><input type="radio" name="portada_encuadre" value="arriba"><span>Arriba</span></label>
+                <label><input type="radio" name="portada_encuadre" value="centro"><span>Centro</span></label>
+                <label><input type="radio" name="portada_encuadre" value="abajo"><span>Abajo</span></label>
+              </div>
+              <small id="encuadreAyuda">Si se cortan las cabezas o el producto, prueba «Arriba» o «Abajo».</small>
+            </div>
+
+            <div class="aj-campo aj-full">
+              <label for="portada_frase">Frase principal</label>
+              <input type="text" id="portada_frase" maxlength="80" placeholder="Ej. Nueva colección">
+              <small>El texto grande de la portada. Mejor corto: 3 a 5 palabras.</small>
+            </div>
+
+            <div class="aj-campo aj-full">
+              <label for="portada_subtitulo">Texto debajo de la frase</label>
+              <textarea id="portada_subtitulo" maxlength="160" rows="2" placeholder="Ej. Pago contra entrega · Envíos en Ocaña"></textarea>
+            </div>
+
+            <div class="aj-campo">
+              <label for="portada_boton">Texto del botón</label>
+              <input type="text" id="portada_boton" maxlength="30" placeholder="Ej. Ver catálogo">
+            </div>
+
+            <div class="aj-campo">
+              <label for="portada_titulo">Título de la pestaña <span class="req">*</span></label>
+              <input type="text" id="portada_titulo" maxlength="60" placeholder="Ej. Perfumes y accesorios">
+              <small>No sale en la portada: se ve en la pestaña del navegador y al compartir el link.</small>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 05 CATÁLOGO Y PEDIDOS -->
+        <section class="aj-card" id="sec-catalogo">
+          <header class="aj-card-head">
+            <span class="section-kicker">05 · CATÁLOGO Y PEDIDOS</span>
+            <h3>Sección de productos y mensaje del pedido</h3>
+          </header>
+          <div class="aj-card-body aj-grid">
+
+            <div class="aj-campo">
+              <label for="catalogo_titulo">Título de la sección <span class="req">*</span></label>
+              <input type="text" id="catalogo_titulo" maxlength="60" placeholder="Ej. Catálogo">
+            </div>
+
+            <div class="aj-campo">
+              <label for="catalogo_etiqueta">Texto pequeño encima</label>
+              <input type="text" id="catalogo_etiqueta" maxlength="40" placeholder="Ej. Lo más nuevo">
+            </div>
+
+            <div class="aj-campo aj-full">
+              <label for="mensaje_saludo">Saludo del pedido por WhatsApp <span class="req">*</span></label>
+              <textarea id="mensaje_saludo" maxlength="200" rows="2" placeholder="Ej. Hola 👋 quiero hacer este pedido:"></textarea>
+              <small>Es la primera línea del mensaje que te llega. Después van los datos del cliente, el link del pedido y el total.</small>
+            </div>
+
+            <div class="aj-campo aj-full" id="campoDatafono">
+              <label>Datáfono</label>
+              <label class="check"><input type="checkbox" id="pago_datafono"> Acepto pago con tarjeta (datáfono)</label>
+              <small id="datafonoAyuda">Si lo marcas, le sale al cliente «Datáfono (tarjeta)» como forma de pago. Si es a domicilio, el mensaje te recuerda llevar el datáfono.</small>
+            </div>
+
+            <div class="aj-campo aj-full" id="campoCredito">
+              <label>Pagos a crédito</label>
+              <div class="aj-media-fila">
+                <label class="check"><input type="checkbox" id="pago_addi"> Acepto Addi</label>
+                <label class="check"><input type="checkbox" id="pago_sistecredito"> Acepto Sistecrédito</label>
+              </div>
+              <small id="creditoAyuda">Si marcas alguno, le sale al cliente como forma de pago. Tú le envías por WhatsApp el link para comprar a cuotas. Efectivo, Nequi y transferencia siempre salen.</small>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 06 PIE DE PÁGINA -->
+        <section class="aj-card" id="sec-pie">
+          <header class="aj-card-head">
+            <span class="section-kicker">06 · PIE DE PÁGINA</span>
+            <h3>Ubicación y datos del local</h3>
+          </header>
+          <div class="aj-card-body aj-grid">
+
+            <div class="aj-campo aj-full">
+              <label for="footer_texto">Frase sobre tu tienda</label>
+              <textarea id="footer_texto" maxlength="200" rows="2" placeholder="Ej. Productos de calidad a precios justos desde 2020"></textarea>
+            </div>
+
+            <div class="aj-campo">
+              <label for="footer_direccion">Dirección</label>
+              <input type="text" id="footer_direccion" maxlength="160" placeholder="Ej. Calle 10 #5-20, Centro, Ocaña">
+              <small>Escribe también la ciudad: así el mapa del pie de página sale en el lugar correcto. Si tu tienda es solo virtual, déjala vacía y se mostrará "Tienda 100 % en línea".</small>
+            </div>
+
+            <div class="aj-campo">
+              <label for="footer_horario">Horario</label>
+              <input type="text" id="footer_horario" maxlength="160" placeholder="Ej. Lun a Sáb, 9am a 7pm">
+            </div>
+
+            <div class="aj-campo aj-full">
+              <label for="footer_mapa_url">Link de Google Maps</label>
+              <input type="text" id="footer_mapa_url" maxlength="255" placeholder="https://maps.app.goo.gl/...">
+              <small>En Google Maps busca tu local, toca «Compartir» y pega el link. La dirección abrirá el mapa.</small>
+            </div>
+
+          </div>
+        </section>
+
+      </form>
+    </div>
+  </main>
+
+  <!-- BARRA DE GUARDADO: siempre a mano, también en el celular -->
+  <div class="aj-barra">
+    <div class="aj-barra-in">
+      <div class="aj-barra-estado">
+        <span class="aj-sin-guardar" id="sinGuardar" hidden>● Cambios sin guardar</span>
+        <span class="form-msg" id="formMsg" role="status"></span>
+      </div>
+      <button type="submit" form="tiendaForm" class="submit-btn" id="guardarBtn">Guardar cambios</button>
+    </div>
+  </div>
+
+  <script src="../ajustes.js"></script>
+<script>(function(){function f(){document.querySelectorAll('a[href^="index.html"]').forEach(function(a){a.setAttribute('href','../demo-tienda.html');a.removeAttribute('target');});}document.addEventListener('DOMContentLoaded',f);setTimeout(f,800);setTimeout(f,2500);})();</script>
+</body>
+</html>

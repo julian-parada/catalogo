@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>Demo · Admin — Catálogo</title>
+  <link rel="stylesheet" href="../admin.css">
+  <link rel="stylesheet" href="../admin-nav.css">
+  <link rel="stylesheet" href="../ventas.css">
+  <link rel="stylesheet" href="../compartir.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../demo-admin-mock.js"></script>
+<script src="../supabaseConfig.js"></script>
+<script src="../utils.js"></script>
+<script src="../seguridad.js"></script>
+<script src="../tema.js"></script>
+<script src="../tienda.js"></script>
+<script src="../compartir.js" defer></script>
+<script src="../admin.js" defer></script>
+<script src="../ventas.js" defer></script>
+<!-- <script src="../ajustes.js" defer></script>  ← QUITAR ESTA LÍNEA -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+  <div style="background:#fff3c4;color:#5c4400;text-align:center;font:600 14px system-ui,sans-serif;padding:8px 12px;position:relative;z-index:9999">Panel de <b>demostración</b> de TiendaXY: prueba lo que quieras. Al recargar o cerrar sesión todo vuelve a como estaba. <a href="/" style="color:inherit;font-weight:800">Volver a LinkTalogo</a></div>
+
+  <!-- LOGIN -->
+  <main class="login-screen" id="loginBox">
+    <div class="login-glow"></div>
+
+    <section class="login-card">
+      <div class="brand-mark">
+        <span class="brand-line"></span>
+        <span>CATÁLOGO</span>
+      </div>
+
+      <div class="login-heading">
+        <span class="eyebrow">ADMINISTRACIÓN</span>
+        <h1>MI<br><strong>TIENDA</strong></h1>
+        <p>Gestiona tus productos, precios y fotos desde un solo lugar.</p>
+      </div>
+
+      <form id="loginForm" class="login-form">
+        <label for="email">Correo electrónico</label>
+        <div class="input-wrap">
+          <span class="input-icon">✉</span>
+          <input type="email" id="email" placeholder="admin@correo.com" autocomplete="email" required>
+        </div>
+
+        <label for="password">Contraseña</label>
+        <div class="input-wrap">
+          <span class="input-icon">●</span>
+          <input type="password" id="password" placeholder="••••••••" autocomplete="current-password" required>
+          <button type="button" class="ojo" data-ojo="password" aria-label="Mostrar contraseña">Ver</button>
+        </div>
+
+        <div class="captcha" id="captchaLogin" hidden></div>
+        <p class="login-error" id="loginError" role="alert"></p>
+        <p class="login-ok" id="loginOk" role="status"></p>
+
+        <button type="submit" class="btn-primary" id="loginBtn">
+          <span>ENTRAR AL PANEL</span>
+          <span class="btn-arrow">→</span>
+        </button>
+
+        <button type="button" class="link-sutil" id="irOlvide">¿Olvidaste tu contraseña?</button>
+      </form>
+
+      <!-- RECUPERAR CONTRASEÑA -->
+      <form id="olvideForm" class="login-form" hidden novalidate>
+        <p class="olvide-texto">Escribe tu correo y te enviaremos un link para crear una contraseña nueva.</p>
+        <label for="olvideEmail">Correo electrónico</label>
+        <div class="input-wrap">
+          <span class="input-icon">✉</span>
+          <input type="email" id="olvideEmail" placeholder="admin@correo.com" autocomplete="email" required>
+        </div>
+
+        <div class="captcha" id="captchaOlvide" hidden></div>
+        <p class="login-error" id="olvideError" role="alert"></p>
+        <p class="login-ok" id="olvideOk" role="status"></p>
+
+        <button type="submit" class="btn-primary" id="olvideBtn">
+          <span>ENVIARME EL LINK</span>
+          <span class="btn-arrow">→</span>
+        </button>
+        <button type="button" class="link-sutil" id="volverLogin">← Volver a iniciar sesión</button>
+      </form>
+
+      <div class="login-footer">
+        <span>Panel privado</span>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- PANEL ADMIN -->
+  <main class="admin-shell" id="panel" style="display:none">
+
+    <header class="admin-header">
+  <a class="brand-unificado" id="adminBrand"></a>
+
+  <div class="header-right">
+    <div class="online-status">
+      
+    </div>
+    <button class="logout-btn" id="cambiarClaveBtn" type="button">
+      <span>🔑</span>
+      <em class="txt-largo">Cambiar contraseña</em>
+    </button>
+    <button class="logout-btn" id="logoutBtn">
+      <span>↪</span>
+      Cerrar sesión
+    </button>
+  </div>
+    </header>
+
+    <!-- NAVEGACIÓN DEL PANEL (la misma en las 4 páginas; tema.js le agrega ?t= a "Ver mi tienda") -->
+    <nav class="admin-nav" aria-label="Panel">
+      <a href="admin.html" aria-current="page"><span class="nav-ico">▤</span> Mis productos</a>
+      <a href="agregarPrenda.html"><span class="nav-ico">＋</span> Agregar producto</a>
+      <a href="ajustes.html"><span class="nav-ico">✎</span> Mi tienda</a>
+      <a href="promociones.html" class="nav-promos" hidden><span class="nav-ico">🎁</span> Promociones</a>
+      <a href="index.html" class="admin-nav-ext" target="_blank" rel="noopener"><span class="nav-ico">↗</span> Ver mi tienda</a>
+    </nav>
+
+
+
+    <section class="admin-intro">
+      <div>
+        <span class="eyebrow">GESTIÓN DEL CATÁLOGO</span>
+        <h2>Mis <strong>productos</strong></h2>
+        <p>Administra los productos que aparecen en tu catálogo.</p>
+      </div>
+      <!-- Cuenta regresiva del plan (admin.js la llena) -->
+      <aside class="plan-box" id="planBox" hidden aria-live="polite"></aside>
+    </section>
+
+
+   
+
+
+    <!-- PESTAÑAS -->
+    <nav class="admin-tabs" role="tablist">
+      <button type="button" class="admin-tab active" role="tab" data-tab="prendas" aria-selected="true">
+        Productos <span class="tab-num" id="numPrendas"></span>
+      </button>
+      <button type="button" class="admin-tab" role="tab" data-tab="categorias" aria-selected="false">
+        Categorías <span class="tab-num" id="numCategorias"></span>
+      </button>
+      <button type="button" class="admin-tab" role="tab" data-tab="ventas" aria-selected="false">
+        Ventas
+      </button>
+    </nav>
+
+    <!-- PESTAÑA: PRENDAS -->
+    <section class="catalog-section" id="tabPrendas" role="tabpanel">
+      <div class="lista-herramientas">
+        <div class="filtro-cats" id="filtroCats" aria-label="Filtrar por categoría"></div>
+        <input type="search" id="buscarPrenda" class="buscar-prenda" placeholder="Buscar producto…" autocomplete="off">
+      </div>
+
+      <div id="listaPrendas" class="admin-products">
+        <!-- admin.js carga aquí los productos -->
+      </div>
+    </section>
+
+    <!-- PESTAÑA: CATEGORÍAS -->
+    <section class="catalog-section" id="tabCategorias" role="tabpanel" hidden>
+      <form class="nueva-cat" id="nuevaCatForm" autocomplete="off">
+        <input type="text" id="nuevaCatNombre" maxlength="40" placeholder="Nombre de la nueva categoría">
+        <button type="submit" class="add-main-btn">+ Crear</button>
+      </form>
+      <p class="cat-ayuda">Cambia el nombre y presiona <strong>Guardar</strong>. Solo puedes eliminar una categoría cuando no tiene productos.</p>
+
+      <div id="listaCategorias" class="lista-cats">
+        <!-- admin.js carga aquí las categorías -->
+      </div>
+    </section>
+
+    <!-- PESTAÑA: VENTAS (ventas.js) -->
+    <section class="catalog-section" id="tabVentas" role="tabpanel" hidden>
+      <div class="v-herramientas">
+        <div class="v-periodos" id="vPeriodos" role="group" aria-label="Periodo">
+          <button type="button" class="chip-cat" data-periodo="hoy">Hoy</button>
+          <button type="button" class="chip-cat" data-periodo="7">7 días</button>
+          <button type="button" class="chip-cat" data-periodo="30">30 días</button>
+          <button type="button" class="chip-cat activo" data-periodo="mes">Este mes</button>
+          <button type="button" class="chip-cat" data-periodo="pasado">Mes pasado</button>
+          <button type="button" class="chip-cat" data-periodo="anio">Este año</button>
+          <button type="button" class="chip-cat" data-periodo="rango">Elegir fechas</button>
+        </div>
+        <button type="button" class="v-exportar" id="vExportar" disabled>Descargar Excel</button>
+      </div>
+      <div class="v-rango" id="vRango" hidden>
+        <label>Desde <input type="date" id="vDesde"></label>
+        <label>Hasta <input type="date" id="vHasta"></label>
+      </div>
+      <p class="v-periodo-txt" id="vPeriodoTxt"></p>
+
+      <div class="v-resumen" id="vResumen"></div>
+      <div class="v-grafica" id="vGrafica" hidden></div>
+
+      <div class="v-rankings" id="vRankings" hidden>
+        <section class="v-caja"><h3>Lo más vendido</h3><ol class="v-top" id="vTop"></ol></section>
+        <section class="v-caja"><h3>Por categoría</h3><ul class="v-cats" id="vCats"></ul>
+          <div id="vTallasBox"><h3 class="v-sub">Tallas y opciones que más salen</h3><ul class="v-tallas" id="vTallas"></ul></div>
+        </section>
+      </div>
+
+      <h3 class="v-hist-t">Historial</h3>
+      <div class="v-lista" id="vLista"><p class="lista-vacia">Cargando ventas…</p></div>
+    </section>
+
+  </main>
+
+
+  
+  <!-- CAMBIAR CONTRASEÑA -->
+  <dialog class="dialogo" id="claveDialog" aria-labelledby="claveTitulo">
+    <form id="claveForm" novalidate>
+      <button type="button" class="dialogo-cerrar" id="claveCerrar" aria-label="Cerrar">✕</button>
+      <span class="eyebrow">SEGURIDAD</span>
+      <h3 id="claveTitulo">Cambiar contraseña</h3>
+
+      <label for="claveActual">Contraseña actual</label>
+      <div class="input-wrap">
+        <input type="password" id="claveActual" autocomplete="current-password" required>
+        <button type="button" class="ojo" data-ojo="claveActual" aria-label="Mostrar contraseña">Ver</button>
+      </div>
+
+      <label for="claveNueva">Contraseña nueva</label>
+      <div class="input-wrap">
+        <input type="password" id="claveNueva" autocomplete="new-password" required>
+        <button type="button" class="ojo" data-ojo="claveNueva" aria-label="Mostrar contraseña">Ver</button>
+      </div>
+      <div class="fuerza" id="claveFuerza"></div>
+
+      <label for="claveRepetir">Repite la contraseña nueva</label>
+      <div class="input-wrap">
+        <input type="password" id="claveRepetir" autocomplete="new-password" required>
+      </div>
+
+      <label class="check-otros"><input type="checkbox" id="cerrarOtras" checked> Cerrar sesión en mis otros dispositivos</label>
+
+      <p class="login-error" id="claveError" role="alert"></p>
+      <button type="submit" class="btn-primary" id="claveGuardar"><span>GUARDAR CONTRASEÑA</span></button>
+    </form>
+  </dialog>
+
+   <script src="../admin-marca.js"></script>
+    
+<script>(function(){function f(){document.querySelectorAll('a[href^="index.html"]').forEach(function(a){a.setAttribute('href','../demo-tienda.html');a.removeAttribute('target');});}document.addEventListener('DOMContentLoaded',f);setTimeout(f,800);setTimeout(f,2500);})();</script>
+</body>
+</html>
