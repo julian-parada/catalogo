@@ -95,3 +95,13 @@
   cifras.forEach((c) => io.observe(c));
 })();
 
+
+/* Demo de admin: cada vez que alguien entra desde la página principal empieza
+   con los datos de ejemplo originales (lo que cambie un visitante no se conserva). */
+(function(){
+  document.querySelectorAll(".probar-card").forEach((a) => {
+    a.addEventListener("click", () => {
+      try { sessionStorage.removeItem("demo-admin-estado"); } catch (e) {}
+    });
+  });
+})();
