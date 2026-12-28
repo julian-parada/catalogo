@@ -75,7 +75,7 @@ const NOMBRES_PALETA = {
   blanco_negro: "Blanco y negro", rosa_pastel_crema: "Rosa pastel", menta_lavanda: "Menta y lavanda",
   amatista_mistico: "Amatista", rosa: "Rosa", naranja: "Naranja", azul: "Azul", morado: "Morado",
   verde: "Verde", rojo: "Rojo", claro: "Claro", oscuro: "Oscuro",
-  noche_dorada: "Noche dorada", grafito_lima: "Grafito y lima", oceano_coral: "Océano y coral",
+  noche_dorada: "Noche dorada", liorelle_cafe: "Liorelle café y dorado", grafito_lima: "Grafito y lima", oceano_coral: "Océano y coral",
   cafe_caramelo: "Café caramelo", aurora_boreal: "Aurora boreal", fucsia_neon: "Fucsia neón",
   perla_oro: "Perla y oro", arena_terracota: "Arena y terracota", cielo_limpio: "Cielo limpio",
   salvia_natural: "Salvia natural", lavanda_suave: "Lavanda suave", durazno_fresco: "Durazno fresco",

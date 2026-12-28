@@ -231,6 +231,12 @@ const PALETAS = {
     bg: "#0b0a08", bg2: "#13110d", card: "#1a1712",
     texto: "#f8f4ea", textoSuave: "#b5ab95", textoAcento: "#14110a", borde: "#2e281c"
   },
+  liorelle_cafe: {
+    acento:       "#d9a963", acentoClaro: "#ecc98f", acentoOscuro: "#a8783a",
+    secundario:   "#e8b4b8",
+    bg: "#1c130e", bg2: "#231912", card: "#2a1d16",
+    texto: "#f5ece0", textoSuave: "#c9b8a6", textoAcento: "#1c130e", borde: "#4a3428"
+  },
   grafito_lima: {
     acento:       "#a3e635", acentoClaro: "#bef264", acentoOscuro: "#65a30d",
     secundario:   "#22d3ee",
