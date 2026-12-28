@@ -179,6 +179,8 @@ function aplicarConfiguracion(cfg){
   }
   // Con foto: la portada usa la foto con un velo del color de fondo. Sin foto: fondo animado de colores
   document.documentElement.classList.toggle("con-portada", Boolean(banner));
+  // Solo para Liorelle MakeUp: foto de celular en cuadrado completo (ver style.css)
+  document.documentElement.classList.toggle("banner-cuadrado", SLUG_ACTUAL === "liorelle-makeup");
   // Intensidad de la sombra sobre la foto (normal / suave / minimo)
   if(["suave", "minimo"].includes(cfg.portada_velo)) document.documentElement.dataset.velo = cfg.portada_velo;
   else delete document.documentElement.dataset.velo;
