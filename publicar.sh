@@ -11,6 +11,7 @@ cp -r demo-admin dist/
 
 # Copia de prueba de LookShop (referencia para mejoras, no es una tienda real)
 cp -r pruebas-lookshop dist/
+cp -r pruebas-liorelle dist/
 # Íconos (pestaña del navegador, Google, iPhone/Android)
 cp favicon.ico favicon.svg favicon-48.png icon-192.png icon-512.png apple-touch-icon.png site.webmanifest dist/
 cp -r img dist/
