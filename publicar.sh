@@ -19,8 +19,8 @@ rm -f dist/publicar.sh
 # Cada publicación le pone una versión a los .css y .js propios (style.css?v=abc123):
 # así ningún navegador (Brave, Safari…) mezcla el HTML nuevo con un estilo viejo guardado.
 V=$(printf '%s' "${CF_PAGES_COMMIT_SHA:-$(date +%s)}" | cut -c1-8)
-for h in dist/*.html; do
-  sed -i -E "s#(href|src)=\"([A-Za-z0-9_-]+\.(css|js))\"#\1=\"\2?v=$V\"#g" "$h"
+for h in dist/*.html dist/*/*.html; do
+  sed -i -E "s#(href|src)=\"((\.\./)?[A-Za-z0-9_-]+\.(css|js))\"#\1=\"\2?v=$V\"#g" "$h"
 done
 
 # _routes.json: el código del servidor (functions/) solo corre en las direcciones de tiendas,
