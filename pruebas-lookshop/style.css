@@ -1812,7 +1812,10 @@ html.con-portada[data-encuadre="abajo"] .hero::before{background-position-y:85%}
   html.con-portada[data-velo] .hero-overlay p{text-shadow:none}
 }
 
-/* Prueba: en celular se ve la foto completa (sin recortes), con fondo oscuro a los lados */
+/* Prueba (opción A): en celular la foto va arriba a todo el ancho y el texto baja debajo, sobre el fondo */
 @media (max-width:750px){
-  html.con-portada .hero::before{background-size:contain; background-color:#0d0b0a; background-repeat:no-repeat; background-position:center top}
+  html.con-portada .hero{min-height:0; display:flex; flex-direction:column; align-items:stretch; padding:0}
+  html.con-portada .hero::before{position:relative; inset:auto; width:100%; height:auto; aspect-ratio:16/9; background-size:cover; background-position:center; background-repeat:no-repeat}
+  html.con-portada .hero::after{display:none}
+  html.con-portada .hero-overlay{position:static; margin:0 16px; padding:18px 0 26px; max-width:none}
 }
