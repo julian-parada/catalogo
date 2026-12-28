@@ -394,13 +394,14 @@ function renderMedia(tipo, url){
 }
 
 // Vista previa apenas el cliente elige un archivo
-["logo", "banner"].forEach(tipo => {
+["logo", "banner", "banner_movil"].forEach(tipo => {
+  if(!$(tipo + "Archivo")) return;   // (la página de demostración puede no tener el campo)
   $(tipo + "Archivo").addEventListener("change", function(){
     const archivo = this.files[0];
     const boton = this.closest(".aj-archivo");
     if(boton){
       boton.classList.toggle("con-archivo", Boolean(archivo));
-      boton.querySelector("span").textContent = archivo ? "Foto elegida" : (tipo === "logo" ? "Subir logo" : "Subir foto");
+      boton.querySelector("span").textContent = archivo ? "Foto elegida" : (tipo === "logo" ? "Subir logo" : tipo === "banner_movil" ? "Subir foto para celular" : "Subir foto");
     }
     if(!archivo){ renderMedia(tipo, cfg ? cfg[tipo + "_url"] : null); return; }
     const lector = new FileReader();
@@ -523,20 +524,28 @@ $("tiendaForm").addEventListener("submit", async e => {
     if("portada_velo" in cfg) datos.portada_velo = document.querySelector('input[name="portada_velo"]:checked')?.value || "normal";
 
     // Logo y banner: archivo nuevo > quitar > dejar como estaba
-    const anterior = { logo: cfg.logo_url, banner: cfg.banner_url };
+    const anterior = { logo: cfg.logo_url, banner: cfg.banner_url, movil: cfg.banner_movil_url };
     let logo = cfg.logo_url;
     let banner = cfg.banner_url;
+    let movilPropia = cfg.banner_movil_url;
 
     if($("quitar_logo").checked) logo = null;
     if($("quitar_banner").checked) banner = null;
+    if($("quitar_banner_movil")?.checked) movilPropia = null;
 
     const archivoLogo = $("logoArchivo").files[0];
     const archivoBanner = $("bannerArchivo").files[0];
+    const archivoMovil = $("banner_movilArchivo")?.files[0];
     if(archivoLogo) logo = await subirArchivo(archivoLogo, "logo", LIMITE_LOGO);
     if(archivoBanner) banner = await subirArchivo(archivoBanner, "banner", LIMITE_BANNER);
+    if(archivoMovil){
+      if(!("banner_movil_url" in cfg)) throw new Error("Falta correr sql/017_banner_movil.sql en Supabase antes de subir la foto para celular.");
+      movilPropia = await subirArchivo(archivoMovil, "banner_movil", LIMITE_BANNER);
+    }
 
     datos.logo_url = logo;
     datos.banner_url = banner;
+    if("banner_movil_url" in cfg) datos.banner_movil_url = movilPropia;
 
     const { data: guardada, error } = await supabaseClient
       .from("configuracion").update(datos).eq("tienda_id", tienda.id).select("id");
@@ -546,6 +555,7 @@ $("tiendaForm").addEventListener("submit", async e => {
     // Ya guardado: se borran los archivos viejos que dejaron de usarse
     if(anterior.logo && anterior.logo !== logo) await borrarAnterior(anterior.logo).catch(() => {});
     if(anterior.banner && anterior.banner !== banner) await borrarAnterior(anterior.banner).catch(() => {});
+    if(anterior.movil && anterior.movil !== movilPropia) await borrarAnterior(anterior.movil).catch(() => {});
 
     cfg = { ...cfg, ...datos };
     try{
@@ -561,6 +571,8 @@ $("tiendaForm").addEventListener("submit", async e => {
     });
     $("quitar_logo").checked = false;
     $("quitar_banner").checked = false;
+    if($("banner_movilArchivo")) $("banner_movilArchivo").value = "";
+    if($("quitar_banner_movil")) $("quitar_banner_movil").checked = false;
 
     try{ localStorage.setItem(claveLocal("tiendaFuente"), datos.fuente); }catch(e){}
     llenarFormulario();

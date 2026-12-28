@@ -213,7 +213,9 @@ export async function paginaTienda(context, slug, { inyectarSlug, productoId = n
   }
   if(indexable){
     const banner = !cfg.quitar_banner ? urlSegura(cfg.banner_url) : "";
-    const movil = banner ? await bannerMovil(banner) : "";
+    // Foto de celular propia (cuadrada) > copia automática > la de PC
+    const movilPropia = banner ? urlSegura(cfg.banner_movil_url) : "";
+    const movil = movilPropia || (banner ? await bannerMovil(banner) : "");
     const hayPortada = ["portada_frase", "portada_subtitulo", "portada_boton"].some(c => String(cfg[c] || "").trim());
     rw = rw
       .on("#tiendaH1", { element(el){ el.setInnerContent(nombre); } })
@@ -229,7 +231,7 @@ export async function paginaTienda(context, slug, { inyectarSlug, productoId = n
       rw = rw.on("html", { element(el){
         // Con copia para celular: el CSS elige la foto según el ancho (style.css, "con-portada-m")
         el.setAttribute("style", movil ? `--hero-img-d:${u(banner)};--hero-img-m:${u(movil)}` : `--hero-img:${u(banner)}`);
-        el.setAttribute("class", ((el.getAttribute("class") || "") + " con-portada" + (movil ? " con-portada-m" : "")).trim());
+        el.setAttribute("class", ((el.getAttribute("class") || "") + " con-portada" + (movil ? " con-portada-m" : "") + (movilPropia ? " con-banner-movil" : "")).trim());
         if(["suave", "minimo"].includes(cfg.portada_velo)) el.setAttribute("data-velo", cfg.portada_velo);
         if(["arriba", "abajo"].includes(cfg.portada_encuadre)) el.setAttribute("data-encuadre", cfg.portada_encuadre);
       } });

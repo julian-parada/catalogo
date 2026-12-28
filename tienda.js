@@ -181,6 +181,15 @@ function aplicarConfiguracion(cfg){
   document.documentElement.classList.toggle("con-portada", Boolean(banner));
   // Solo para Liorelle MakeUp: foto de celular en cuadrado completo (ver style.css)
   document.documentElement.classList.toggle("banner-cuadrado", SLUG_ACTUAL === "liorelle-makeup");
+  // Foto de celular propia (cuadrada): se usa en celular; sin ella, sigue la de PC
+  const movilPropia = urlSegura(cfg.banner_movil_url);
+  if(banner && movilPropia && !delServidor){
+    const d = document.documentElement;
+    d.style.removeProperty("--hero-img");
+    d.style.setProperty("--hero-img-d", `url("${banner.replace(/"/g, "%22")}")`);
+    d.style.setProperty("--hero-img-m", `url("${movilPropia.replace(/"/g, "%22")}")`);
+    d.classList.add("con-portada-m", "con-banner-movil");
+  }
   // Intensidad de la sombra sobre la foto (normal / suave / minimo)
   if(["suave", "minimo"].includes(cfg.portada_velo)) document.documentElement.dataset.velo = cfg.portada_velo;
   else delete document.documentElement.dataset.velo;

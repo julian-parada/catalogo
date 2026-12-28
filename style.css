@@ -1819,3 +1819,11 @@ html.con-portada[data-encuadre="abajo"] .hero::before{background-position-y:85%}
   html.con-portada.banner-cuadrado .hero::after{display:none !important}
   html.con-portada.banner-cuadrado .hero-overlay{position:static !important; margin:0 16px !important; padding:18px 0 26px !important; max-width:none !important}
 }
+
+/* Foto de celular propia (cuadrada): se ve completa en un cuadrado; el texto va debajo */
+@media (max-width:750px){
+  html.con-portada.con-banner-movil .hero{min-height:0 !important; height:auto !important; padding:0 !important; margin:0 !important; display:flex !important; flex-direction:column !important; align-items:stretch !important}
+  html.con-portada.con-banner-movil .hero::before{position:relative !important; inset:auto !important; top:auto !important; left:auto !important; right:auto !important; bottom:auto !important; display:block !important; width:100% !important; height:auto !important; aspect-ratio:1/1 !important; background-size:cover !important; background-position:center !important; background-repeat:no-repeat !important}
+  html.con-portada.con-banner-movil .hero::after{display:none !important}
+  html.con-portada.con-banner-movil .hero-overlay{position:static !important; margin:0 16px !important; padding:18px 0 26px !important; max-width:none !important}
+}
