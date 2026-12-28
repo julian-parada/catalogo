@@ -1811,3 +1811,8 @@ html.con-portada[data-encuadre="abajo"] .hero::before{background-position-y:85%}
   html.con-portada .hero-overlay p,
   html.con-portada[data-velo] .hero-overlay p{text-shadow:none}
 }
+
+/* Prueba: en celular se ve la foto completa (sin recortes), con fondo oscuro a los lados */
+@media (max-width:750px){
+  html.con-portada .hero::before{background-size:contain; background-color:#0d0b0a; background-repeat:no-repeat; background-position:center top}
+}
