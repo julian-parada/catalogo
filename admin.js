@@ -396,6 +396,8 @@ function renderPrendas(){
             <span class="item-precio">${precio}</span>
             <span class="item-cat ${cat ? "" : "sin"}">${esc(cat || "Sin categoría")}</span>
             ${p.por_encargo ? `<span class="item-encargo" title="${esc(p.encargo_tiempo || "")}">📦 Bajo pedido</span>` : ""}
+            ${typeof p.stock === "number" ? `<span class="item-stock${p.stock <= 3 ? " pocas" : ""}">Quedan <b>${p.stock}</b></span>` : ""}
+            ${typeof p.stock === "number" ? `<button type="button" class="restar-btn" data-restar="${p.id}" ${p.stock <= 0 ? "disabled" : ""} title="Restar una unidad vendida">− 1 vendido</button>` : ""}
           </div>
           <div class="item-tallas">
             ${(p.tallas || []).sort((a, b) => a.id - b.id).map(t => `
@@ -691,6 +693,19 @@ function registrarListenersLista(){
         imagen: /^https?:\/\//i.test(p.imagen || "") ? p.imagen : "",
         tienda: (cfg && cfg.nombre_tienda) || tienda.nombre || "mi tienda"
       });
+      return;
+    }
+    const restar = e.target.closest("[data-restar]");
+    if(restar){
+      const p = prendasCache.find(x => String(x.id) === restar.dataset.restar);
+      if(!p || typeof p.stock !== "number" || p.stock <= 0) return;
+      const nuevo = p.stock - 1;
+      restar.disabled = true;
+      const { error } = await supabaseClient.from("prendas").update({ stock: nuevo }).eq("id", p.id);
+      if(error){ restar.disabled = false; avisar("No se pudo actualizar el stock: " + error.message); return; }
+      p.stock = nuevo;
+      renderPrendas();
+      avisar("Stock actualizado: quedan " + nuevo + ".");
       return;
     }
     const vendido = e.target.closest("[data-vendido]");

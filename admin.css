@@ -578,3 +578,8 @@ html[data-fondo="claro"] .vendido-op:hover, html[data-fondo="claro"] .vendido-op
 .aviso-panel{width:max-content}
 
 .item-encargo{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(var(--pink-rgb), .14);color:var(--pink)}
+
+.item-stock{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(var(--pink-rgb), .10);color:var(--pink)}
+.item-stock.pocas{background:rgba(220,80,60,.14);color:#d9482b}
+.restar-btn{font:inherit;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;border:1px solid currentColor;background:transparent;color:var(--pink);cursor:pointer}
+.restar-btn:disabled{opacity:.4;cursor:not-allowed}
