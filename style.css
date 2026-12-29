@@ -1829,7 +1829,7 @@ html.con-portada[data-encuadre="abajo"] .hero::before{background-position-y:85%}
 }
 
 /* Unidades disponibles (solo si la tienda lo activó) */
-.stock-tarjeta{margin:6px 0 0; font-size:.85rem; color:var(--textoSuave, #c9b8a6)}
+.stock-tarjeta{position:absolute; top:8px; right:8px; z-index:2; margin:0; padding:3px 8px; border-radius:999px; font-size:.7rem; line-height:1.2; background:rgba(0,0,0,.55); color:#f5ece0; pointer-events:none; backdrop-filter:blur(4px)}
 .stock-tarjeta b{color:inherit; font-weight:700}
 .stock-tarjeta.pocas{color:var(--acento, #d9a963)}
 .stock-tarjeta.agotado{color:#e8a0a0}

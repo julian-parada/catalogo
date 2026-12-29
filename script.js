@@ -275,6 +275,7 @@ function tarjetaProducto(p, i, paso){
   return `
   <article class="product" style="--i:${Math.min(paso, 11)}">
     ${htmlFotos(p, i)}
+    ${htmlStock(p)}
     <div class="product-body">
       <h3 data-ficha="${p.id}" tabindex="0" role="button" aria-label="Ver ${esc(p.name)}">${esc(p.name)}</h3>
       <p>${esc(p.category)}</p>
@@ -283,7 +284,6 @@ function tarjetaProducto(p, i, paso){
         ${money(p.price)}
       </div>
       ${htmlCuentaTarjeta(p)}
-      ${htmlStock(p)}
       ${p.sizes.length > 1 ? `
         <select class="talla-select" id="talla-${p.id}">
           
@@ -699,9 +699,9 @@ function textoCuentaCorto(ms){
 
 function htmlStock(p){
   if(typeof p.stock !== "number") return "";
-  if(p.stock <= 0) return `<p class="stock-tarjeta agotado">Agotado</p>`;
+  if(p.stock <= 0) return `<span class="stock-tarjeta agotado">Agotado</span>`;
   const pocas = p.stock <= 3;
-  return `<p class="stock-tarjeta${pocas ? " pocas" : ""}">${pocas ? "¡Últimas" : "Quedan"} <b>${p.stock}</b>${pocas ? "!" : " disponibles"}</p>`;
+  return `<span class="stock-tarjeta${pocas ? " pocas" : ""}">${pocas ? "¡Últimas" : "Quedan"} <b>${p.stock}</b></span>`;
 }
 
 function htmlCuentaTarjeta(p){
