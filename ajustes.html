@@ -255,6 +255,11 @@
             </div>
 
             <div class="aj-campo aj-full">
+              <label class="check"><input type="checkbox" id="mostrar_stock"> Mostrar cuántas unidades quedan en cada producto</label>
+              <small>Solo aparece en los productos que tengan unidades escritas. Requiere correr sql/018_stock.sql en Supabase.</small>
+            </div>
+
+            <div class="aj-campo aj-full">
               <label for="mensaje_saludo">Saludo del pedido por WhatsApp <span class="req">*</span></label>
               <textarea id="mensaje_saludo" maxlength="200" rows="2" placeholder="Ej. Hola 👋 quiero hacer este pedido:"></textarea>
               <small>Es la primera línea del mensaje que te llega. Después van los datos del cliente, el link del pedido y el total.</small>

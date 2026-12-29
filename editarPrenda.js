@@ -64,6 +64,7 @@ async function cargarPrenda(){
   document.getElementById("imagen").value = data.imagen;
   document.getElementById("descripcion").value = data.descripcion || "";
   document.getElementById("porEncargo").checked = Boolean(data.por_encargo);
+  if(document.getElementById("stock")) document.getElementById("stock").value = typeof data.stock === "number" ? data.stock : "";
   document.getElementById("encargoTiempo").value = data.encargo_tiempo || "";
   if(window.pintarEncargo) window.pintarEncargo();
 
@@ -96,6 +97,7 @@ const { error } = await supabaseClient
   .update({
     nombre, categoria_id: categoria.id, precio, imagen, descripcion,
     precio_oferta: precioOferta ? precioOferta : null,
+    ...(await datosStock()),
     ...(await datosEncargo())
   })
   .eq("id", prendaId);
@@ -354,4 +356,16 @@ async function datosEncargo(){
   const si = document.getElementById("porEncargo").checked;
   const tiempo = document.getElementById("encargoTiempo").value.trim().slice(0, 60);
   return { por_encargo: si, encargo_tiempo: si && tiempo ? tiempo : null };
+}
+
+/* ---------- Unidades disponibles: el campo solo sale cuando la base ya tiene la columna ---------- */
+const stockListo = columnaExiste("prendas", "stock").then(si => {
+  const campo = document.getElementById("campoStock");
+  if(campo) campo.hidden = !si;
+  return si;
+});
+async function datosStock(){
+  if(!(await stockListo)) return {};
+  const v = document.getElementById("stock").value.trim();
+  return { stock: v === "" ? null : Math.max(0, parseInt(v, 10) || 0) };
 }

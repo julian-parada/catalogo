@@ -68,6 +68,8 @@ async function cargarProductos(){
   FUNC = await funcionesP;
   if(error){ console.error(error); renderProducts(); return; }
 
+  // Cantidades: solo si la tienda activó "mostrar cantidades" en Ajustes
+  const mostrarStock = Boolean((window.configTienda ? await window.configTienda : null)?.mostrar_stock);
   products = data
     .map(p => ({
       id: p.id,
@@ -82,6 +84,7 @@ async function cargarProductos(){
       creado: p.creado_en,
       gallery: [...new Set([p.imagen, ...p.imagenes_prenda.sort((a,b)=>a.orden-b.orden).map(i=>i.url)].filter(Boolean))],
       sizes: p.tallas.filter(t => t.disponible),
+      stock: mostrarStock && typeof p.stock === "number" ? p.stock : null,
       porEncargo: Boolean(p.por_encargo),          // bajo pedido: se fabrica cuando lo piden
       encargoTiempo: p.encargo_tiempo || ""
     }))
@@ -280,6 +283,7 @@ function tarjetaProducto(p, i, paso){
         ${money(p.price)}
       </div>
       ${htmlCuentaTarjeta(p)}
+      ${htmlStock(p)}
       ${p.sizes.length > 1 ? `
         <select class="talla-select" id="talla-${p.id}">
           
@@ -691,6 +695,13 @@ function partesCuenta(ms){
 function textoCuentaCorto(ms){
   const { d, h, m, s } = partesCuenta(ms);
   return d ? `${d}d ${h}h` : `${dosDig(h)}:${dosDig(m)}:${dosDig(s)}`;
+}
+
+function htmlStock(p){
+  if(typeof p.stock !== "number") return "";
+  if(p.stock <= 0) return `<p class="stock-tarjeta agotado">Agotado</p>`;
+  const pocas = p.stock <= 3;
+  return `<p class="stock-tarjeta${pocas ? " pocas" : ""}">${pocas ? "¡Últimas" : "Quedan"} <b>${p.stock}</b>${pocas ? "!" : " disponibles"}</p>`;
 }
 
 function htmlCuentaTarjeta(p){

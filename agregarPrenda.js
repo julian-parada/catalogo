@@ -70,6 +70,7 @@ document.getElementById("addForm").addEventListener("submit", async (e) => {
     .insert({
       nombre, categoria_id: categoria.id, precio, imagen: urlPrincipal, descripcion,
       precio_oferta: precioOferta ? precioOferta : null,
+      ...(await datosStock()),
       ...(await datosEncargo())
     })
     .select()
@@ -186,4 +187,16 @@ async function datosEncargo(){
   const si = document.getElementById("porEncargo").checked;
   const tiempo = document.getElementById("encargoTiempo").value.trim().slice(0, 60);
   return { por_encargo: si, encargo_tiempo: si && tiempo ? tiempo : null };
+}
+
+/* ---------- Unidades disponibles: el campo solo sale cuando la base ya tiene la columna ---------- */
+const stockListo = columnaExiste("prendas", "stock").then(si => {
+  const campo = document.getElementById("campoStock");
+  if(campo) campo.hidden = !si;
+  return si;
+});
+async function datosStock(){
+  if(!(await stockListo)) return {};
+  const v = document.getElementById("stock").value.trim();
+  return { stock: v === "" ? null : Math.max(0, parseInt(v, 10) || 0) };
 }

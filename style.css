@@ -1827,3 +1827,9 @@ html.con-portada[data-encuadre="abajo"] .hero::before{background-position-y:85%}
   html.con-portada.con-banner-movil .hero::after{display:none !important}
   html.con-portada.con-banner-movil .hero-overlay{position:static !important; margin:0 16px !important; padding:18px 0 26px !important; max-width:none !important}
 }
+
+/* Unidades disponibles (solo si la tienda lo activó) */
+.stock-tarjeta{margin:6px 0 0; font-size:.85rem; color:var(--textoSuave, #c9b8a6)}
+.stock-tarjeta b{color:inherit; font-weight:700}
+.stock-tarjeta.pocas{color:var(--acento, #d9a963)}
+.stock-tarjeta.agotado{color:#e8a0a0}
