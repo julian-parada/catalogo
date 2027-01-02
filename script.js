@@ -69,7 +69,9 @@ async function cargarProductos(){
   if(error){ console.error(error); renderProducts(); return; }
 
   // Cantidades: solo si la tienda activó "mostrar cantidades" en Ajustes
-  const mostrarStock = Boolean((window.configTienda ? await window.configTienda : null)?.mostrar_stock);
+  const cfgTienda = window.configTienda ? await window.configTienda : null;
+  const mostrarStock = Boolean(cfgTienda?.mostrar_stock);
+  anticipoPct = Math.min(100, Math.max(0, Number(cfgTienda?.anticipo_pct) || 0));
   products = data
     .map(p => ({
       id: p.id,
@@ -562,6 +564,16 @@ function renderCart(){
   pintarTotal();
 }
 
+// Anticipo de los productos por pedido (porcentaje que configura la tienda en Ajustes)
+let anticipoPct = 0;
+function anticipoCarrito(){
+  const encargos = cart.filter(x => x.encargo);
+  if(!anticipoPct || !encargos.length) return null;
+  const subtotal = encargos.reduce((a, x) => a + x.price * x.qty, 0);
+  const ahora = Math.round(subtotal * anticipoPct / 100);
+  return { pct: anticipoPct, ahora, saldo: subtotal - ahora };
+}
+
 // Total del carrito: si es a domicilio se aclara que el envío va aparte (lo confirma la tienda)
 function pintarTotal(){
   const { total } = totalesCarrito();
@@ -569,6 +581,13 @@ function pintarTotal(){
   const domicilio = cart.length && radioMarcado("dcEntrega") === "domicilio";
   const el = document.getElementById("cartTotal");
   el.textContent = money(total);
+  const ant = anticipoCarrito();
+  if(ant){
+    const linea = document.createElement("small");
+    linea.className = "anticipo-carrito";
+    linea.textContent = `Anticipo ahora (${ant.pct}%): ${money(ant.ahora)} · Saldo al recibir: ${money(ant.saldo)}`;
+    el.appendChild(linea);
+  }
   if(domicilio){
     const extra = document.createElement("small");
     extra.className = "mas-domicilio";
@@ -855,6 +874,8 @@ function mensajePedido(saludo, cliente, total, urlPedido, detalle){
   const encargos = cart.filter(x => x.encargo);
   if(!detalle && encargos.length){
     lineas.push("", "*Bajo pedido:*", ...encargos.map(x => `- ${x.name}${esOpcionUnica(x.talla) ? "" : ` (${x.talla})`}${x.pers ? `: ${x.pers}` : ""}`));
+    const ant = anticipoCarrito();
+    if(ant) lineas.push(`*Anticipo (${ant.pct}%):* ${money(ant.ahora)} ahora`, `*Saldo al recibir:* ${money(ant.saldo)}`);
   }
   if(detalle && detalle.length) lineas.push("", "*Productos:*", ...detalle);
   lineas.push("");

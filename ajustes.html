@@ -265,6 +265,12 @@
               <small>Es la primera línea del mensaje que te llega. Después van los datos del cliente, el link del pedido y el total.</small>
             </div>
 
+            <div class="aj-campo aj-full">
+              <label for="anticipo_pct">Anticipo para productos por pedido (%)</label>
+              <input type="number" id="anticipo_pct" min="0" max="100" step="1" placeholder="0">
+              <small>Porcentaje que paga el cliente al pedir un producto por pedido. 0 = sin anticipo. Requiere correr sql/019_anticipo.sql en Supabase.</small>
+            </div>
+
             <div class="aj-campo aj-full" id="campoDatafono">
               <label>Datáfono</label>
               <label class="check"><input type="checkbox" id="pago_datafono"> Acepto pago con tarjeta (datáfono)</label>

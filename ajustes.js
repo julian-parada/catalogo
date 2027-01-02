@@ -358,6 +358,7 @@ function llenarFormulario(){
   const hayDatafono = "pago_datafono" in cfg;
   $("pago_datafono").checked = Boolean(cfg.pago_datafono); $("pago_datafono").disabled = !hayDatafono;
   if($("mostrar_stock")){ $("mostrar_stock").checked = Boolean(cfg.mostrar_stock); $("mostrar_stock").disabled = !("mostrar_stock" in cfg); }
+  if($("anticipo_pct")){ $("anticipo_pct").value = cfg.anticipo_pct ?? 0; $("anticipo_pct").disabled = !("anticipo_pct" in cfg); }
   if(!hayDatafono) $("datafonoAyuda").textContent = "Disponible muy pronto.";
   const hayCredito = "pago_addi" in cfg;
   ["pago_addi", "pago_sistecredito"].forEach(c => { $(c).checked = Boolean(cfg[c]); $(c).disabled = !hayCredito; });
@@ -521,6 +522,7 @@ $("tiendaForm").addEventListener("submit", async e => {
     datos.mostrar_nombre = $("mostrar_nombre").checked;
     if("pago_datafono" in cfg) datos.pago_datafono = $("pago_datafono").checked;
     if("mostrar_stock" in cfg && $("mostrar_stock")) datos.mostrar_stock = $("mostrar_stock").checked;
+    if("anticipo_pct" in cfg && $("anticipo_pct")) datos.anticipo_pct = Math.min(100, Math.max(0, Math.round(Number($("anticipo_pct").value) || 0)));
     if("pago_addi" in cfg){ datos.pago_addi = $("pago_addi").checked; datos.pago_sistecredito = $("pago_sistecredito").checked; }
     if("portada_encuadre" in cfg) datos.portada_encuadre = document.querySelector('input[name="portada_encuadre"]:checked')?.value || "centro";
     if("portada_velo" in cfg) datos.portada_velo = document.querySelector('input[name="portada_velo"]:checked')?.value || "normal";
