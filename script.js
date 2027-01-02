@@ -295,6 +295,7 @@ function tarjetaProducto(p, i, paso){
     <div class="product-body">
       <h3 data-ficha="${p.id}" tabindex="0" role="button" aria-label="Ver ${esc(p.name)}">${esc(p.name)}</h3>
       <p>${esc(p.category)}</p>
+      ${p.porEncargo && p.encargoTiempo ? `<p class="encargo-tiempo">🚚 Llega en: <b>${esc(p.encargoTiempo)}</b></p>` : ""}
       <div class="price">
         ${p.originalPrice ? `<span class="price-old">${money(p.originalPrice)}</span>` : ""}
         ${money(p.price)}
