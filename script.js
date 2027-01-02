@@ -160,6 +160,12 @@ function renderNav(){
   btnPromos.hidden = !hayPromos;
   btnPromos.classList.toggle("active", currentCategory === "__promos__");
 
+  const btnPedido = document.getElementById("btnPedido");
+  if(btnPedido){
+    btnPedido.hidden = !hayPedidos();
+    btnPedido.classList.toggle("active", currentCategory === "__pedido__");
+  }
+
   renderFooterCats(items, hayPromos, hayNuevos);
   renderChips(items, hayPromos, hayNuevos);
 }
@@ -173,6 +179,7 @@ function renderChips(items, hayPromos, hayNuevos){
   if(currentCategory === "__seleccion__") opciones.push(["__seleccion__", "🎁 De la promo"]);
   if(hayNuevos) opciones.push(["__nuevos__", "Nuevos"]);
   if(hayPromos) opciones.push(["__promos__", "Promociones"]);
+  if(hayPedidos()) opciones.push(["__pedido__", "Por pedido"]);
   items.forEach(c => opciones.push([String(c.id), c.nombre]));
   // Con una sola opción ("Todo") no vale la pena mostrarlos
   cont.hidden = opciones.length < 2;
@@ -209,6 +216,7 @@ function renderFooterCats(items, hayPromos, hayNuevos){
   agregar("all", "Todo el catálogo");
   if(hayNuevos) agregar("__nuevos__", "Nuevos");
   if(hayPromos) agregar("__promos__", "Promociones");
+  if(hayPedidos()) agregar("__pedido__", "Por pedido");
   items.forEach(c => agregar(String(c.id), c.nombre));
 }
 
@@ -253,11 +261,19 @@ const POR_PAGINA = 12;
 let filtrados = [];
 let visibles = POR_PAGINA;
 
+// Tiendas que separan los productos "por pedido" del catálogo físico (por ahora solo Liorelle)
+const SEPARAR_PEDIDOS = () => typeof SLUG_ACTUAL !== "undefined" && SLUG_ACTUAL === "liorelle-makeup";
+const hayPedidos = () => SEPARAR_PEDIDOS() && products.some(p => p.porEncargo);
+
 function filtrarProductos(){
   const term = document.getElementById("searchInput").value.toLowerCase();
   return products.filter(p => {
+    // Con la separación activa, "por pedido" solo aparece en su propia sección y no se mezcla con lo físico
+    const esPedido = SEPARAR_PEDIDOS() && Boolean(p.porEncargo);
+    if(currentCategory === "__pedido__" ? !p.porEncargo : esPedido) return false;
     const coincideCategoria =
       currentCategory === "all" ? true :
+      currentCategory === "__pedido__" ? true :
       currentCategory === "__nuevos__" ? esNuevo(p) :
       currentCategory === "__promos__" ? Boolean(p.originalPrice) :
       currentCategory === "__seleccion__" ? seleccionPromo.has(p.id) :
